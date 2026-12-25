@@ -6,35 +6,39 @@
 <title>Support — CarbPlanner</title>
 <link rel="canonical" href="https://carbplanner.app/support.html">
 <style>
-  :root{color-scheme:light dark;}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    max-width:680px;margin:0 auto;padding:32px 20px 80px;line-height:1.6;color:#1C1528;background:#F6F4FA;}
-  h1{font-size:26px;margin-bottom:4px;}
-  .updated{color:#6b6478;font-size:14px;margin-bottom:32px;}
-  h2{font-size:19px;margin-top:36px;margin-bottom:8px;}
-  h3{font-size:16px;margin-top:24px;margin-bottom:4px;}
-  p,li{font-size:15px;}
+  @font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url("./assets/plusjakartasans-latin.woff2") format("woff2");}
+  :root{color-scheme:light dark;--ink:#102225;--mut:#435356;--bg:#fff;--soft:#F1F6F6;--line:#D3DDDC;--link:#133840;}
+  *{box-sizing:border-box;}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    margin:0 auto;padding:0 22px 72px;max-width:724px;line-height:1.6;color:var(--ink);background:var(--bg);
+    -webkit-font-smoothing:antialiased;overflow-wrap:break-word;}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;background:#12444A;
+    margin:0 calc(50% - 50vw) 40px;padding:14px max(22px,calc(50vw - 340px));}
+  .top a{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none;}
+  .top img{width:32px;height:32px;border-radius:8px;}
+  h1{font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:0 0 6px;}
+  .updated{color:var(--mut);font-size:15px;margin:0 0 32px;}
+  h2{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.3;margin:40px 0 8px;}
+  h3{font-size:17px;font-weight:700;line-height:1.35;margin:26px 0 4px;}
+  p,li{font-size:16px;}
   ul{padding-left:20px;}
-  a{color:#4A3B7A;}
-  .card{background:#fff;border-radius:14px;padding:20px 22px;margin-top:24px;}
-  .contact{font-size:17px;}
-  footer{margin-top:48px;font-size:13px;color:#8A7E72;text-align:center;}
-  .langbar{display:flex;justify-content:flex-end;margin-bottom:8px;}
-  .langbar select{font:inherit;font-size:14px;color:inherit;background:#fff;border:1px solid #d9d3e6;
-    border-radius:8px;padding:5px 8px;}
+  a{color:var(--link);text-underline-offset:3px;}
+  .card{background:var(--soft);border-radius:18px;padding:8px 22px;margin-top:24px;}
+  .contact{font-size:18px;font-weight:600;}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut);}
+  .langbar{margin:0;}
+  .langbar select{font:inherit;font-size:16px;color:#fff;background:#2A575C;border:0;border-radius:12px;min-height:44px;padding:0 12px;}
+  .langbar option{color:#102225;background:#fff;}
+  :focus-visible{outline:3px solid #F07A56;outline-offset:3px;}
   [data-lang]{display:none;}
   [data-lang].active{display:block;}
-  @media (prefers-color-scheme: dark){
-    body{background:#151020;color:#EDE8F5;}
-    .card{background:#211A33;}
-    .updated,footer{color:#9d94b5;}
-    a{color:#B7A6F0;}
-    .langbar select{background:#211A33;border-color:#3a3150;}
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#EAF2F2;--mut:#A9BDBF;--bg:#081416;--soft:#132A2E;--line:#24393D;--link:#A5DBE0;}
   }
 </style>
 </head>
 <body>
-  <div class="langbar"><select id="langsel" aria-label="Language / Språk"></select></div>
+  <!--site-top--><div class="top"><a href="./"><img src="./assets/icon.png" alt="" width="32" height="32">CarbPlanner</a><div class="langbar"><select id="langsel" aria-label="Language / Språk"></select></div></div><!--/site-top-->
 
   <!-- ===================== ENGLISH ===================== -->
   <div data-lang="en" data-title="Support — CarbPlanner">
@@ -51,10 +55,7 @@
   <h2>Frequently asked questions</h2>
 
   <h3>How does CarbPlanner decide when to eat?</h3>
-  <p>You set a target of carbohydrates per hour and add your products (gels, bars, chews, drinks).
-  The app spaces your feeds so intake stays even over time — larger products last longer and reserve
-  more room around themselves. If you import a route (GPX), it also shifts feeds onto flatter ground
-  and gets energy in before climbs, timed to how fast each product type is absorbed.</p>
+  <p>You set a target of carbohydrates per hour and add your products. The app makes a schedule that spreads your intakes over the whole session, and takes the hills into account if you import a route (GPX). You can move the intakes however you like.</p>
 
   <h3>Is my data backed up?</h3>
   <p>If you're signed in to iCloud, CarbPlanner automatically saves a backup of your plans, products
@@ -105,11 +106,7 @@
   <h2>Vanliga frågor</h2>
 
   <h3>Hur avgör CarbPlanner när man ska äta?</h3>
-  <p>Du sätter ett mål för kolhydrater per timme och lägger till dina produkter (geler, bars,
-  tuggisar, drycker). Appen sprider ut dina intag så att intaget hålls jämnt över tid — större
-  produkter räcker längre och reserverar mer utrymme runt sig. Om du importerar en rutt (GPX) flyttar
-  den även intag till plattare mark och får in energi före stigningar, tajmat efter hur snabbt varje
-  produkttyp tas upp.</p>
+  <p>Du sätter ett mål för kolhydrater per timme och lägger till dina produkter. Appen gör ett schema som fördelar intagen över hela passet, och tar hänsyn till backarna om du importerar en rutt (GPX). Du kan flytta intagen som du vill.</p>
 
   <h3>Säkerhetskopieras mina uppgifter?</h3>
   <p>Om du är inloggad på iCloud sparar CarbPlanner automatiskt en säkerhetskopia av dina planer,
@@ -163,11 +160,7 @@
   <h2>Preguntas frecuentes</h2>
 
   <h3>¿Cómo decide CarbPlanner cuándo comer?</h3>
-  <p>Estableces un objetivo de carbohidratos por hora y añades tus productos (geles, barritas,
-  gominolas, bebidas). La app espacia tus tomas para que la ingesta se mantenga uniforme en el tiempo
-  — los productos más grandes duran más y reservan más espacio a su alrededor. Si importas una ruta
-  (GPX), también desplaza las tomas hacia terreno más llano y mete energía antes de las subidas,
-  ajustada a la rapidez con que se absorbe cada tipo de producto.</p>
+  <p>Estableces un objetivo de carbohidratos por hora y añades tus productos. La app prepara un plan que reparte las tomas a lo largo de toda la sesión y tiene en cuenta las subidas si importas una ruta (GPX). Puedes mover las tomas como quieras.</p>
 
   <h3>¿Se hace copia de seguridad de mis datos?</h3>
   <p>Si has iniciado sesión en iCloud, CarbPlanner guarda automáticamente una copia de seguridad de
@@ -222,11 +215,7 @@
   <h2>Questions fréquentes</h2>
 
   <h3>Comment CarbPlanner décide-t-il quand manger ?</h3>
-  <p>Vous définissez un objectif de glucides par heure et ajoutez vos produits (gels, barres, pâtes de
-  fruits, boissons). L'app espace vos prises pour que l'apport reste régulier dans le temps — les
-  produits plus gros durent plus longtemps et réservent plus d'espace autour d'eux. Si vous importez
-  un parcours (GPX), elle décale aussi les prises vers un terrain plus plat et fait passer l'énergie
-  avant les montées, en fonction de la vitesse d'absorption de chaque type de produit.</p>
+  <p>Vous définissez un objectif de glucides par heure et ajoutez vos produits. L'app prépare un programme qui répartit les prises sur toute la séance et tient compte des montées si vous importez un parcours (GPX). Vous pouvez déplacer les prises comme vous le souhaitez.</p>
 
   <h3>Mes données sont-elles sauvegardées ?</h3>
   <p>Si vous êtes connecté à iCloud, CarbPlanner enregistre automatiquement une sauvegarde de vos
@@ -281,11 +270,7 @@
   <h2>Domande frequenti</h2>
 
   <h3>Come decide CarbPlanner quando mangiare?</h3>
-  <p>Imposti un obiettivo di carboidrati all'ora e aggiungi i tuoi prodotti (gel, barrette, caramelle,
-  bevande). L'app distanzia le assunzioni in modo che l'apporto resti costante nel tempo — i prodotti
-  più grandi durano di più e riservano più spazio attorno a sé. Se importi un percorso (GPX), sposta
-  anche le assunzioni su terreno più pianeggiante e fa arrivare energia prima delle salite, in base
-  alla velocità di assorbimento di ogni tipo di prodotto.</p>
+  <p>Imposti un obiettivo di carboidrati all'ora e aggiungi i tuoi prodotti. L'app prepara un programma che distribuisce le assunzioni su tutta la sessione e tiene conto delle salite se importi un percorso (GPX). Puoi spostare le assunzioni come preferisci.</p>
 
   <h3>I miei dati vengono salvati con un backup?</h3>
   <p>Se hai eseguito l'accesso a iCloud, CarbPlanner salva automaticamente un backup dei tuoi piani,
@@ -339,11 +324,7 @@
   <h2>Häufige Fragen</h2>
 
   <h3>Wie entscheidet CarbPlanner, wann man essen soll?</h3>
-  <p>Du legst ein Ziel für Kohlenhydrate pro Stunde fest und fügst deine Produkte hinzu (Gels, Riegel,
-  Kaudrops, Getränke). Die App verteilt deine Zufuhr so, dass die Aufnahme über die Zeit gleichmäßig
-  bleibt — größere Produkte halten länger und reservieren mehr Raum um sich herum. Wenn du eine Route
-  (GPX) importierst, verschiebt sie die Zufuhr außerdem auf flacheres Gelände und bringt Energie vor
-  Anstiegen ein, abgestimmt darauf, wie schnell jeder Produkttyp aufgenommen wird.</p>
+  <p>Du legst ein Ziel für Kohlenhydrate pro Stunde fest und fügst deine Produkte hinzu. Die App erstellt einen Zeitplan, der deine Zufuhr über die ganze Einheit verteilt und die Anstiege berücksichtigt, wenn du eine Route (GPX) importierst. Du kannst alles so verschieben, wie du möchtest.</p>
 
   <h3>Werden meine Daten gesichert?</h3>
   <p>Wenn du bei iCloud angemeldet bist, speichert CarbPlanner bei jeder Änderung automatisch ein
@@ -399,11 +380,7 @@
   <h2>Veelgestelde vragen</h2>
 
   <h3>Hoe bepaalt CarbPlanner wanneer ik moet eten?</h3>
-  <p>Je stelt een doel in van koolhydraten per uur en voegt je producten toe (gels, repen,
-  kauwsnoepjes, dranken). De app verdeelt je innames zo dat je inname gelijkmatig blijft over de
-  tijd — grotere producten gaan langer mee en reserveren meer ruimte om zich heen. Als je een route
-  (GPX) importeert, verschuift de app innames ook naar vlakkere stukken en zorgt hij dat de energie
-  binnen is vóór de beklimmingen, getimed op hoe snel elk producttype wordt opgenomen.</p>
+  <p>Je stelt een doel in van koolhydraten per uur en voegt je producten toe. De app maakt een schema dat je innames over de hele training verdeelt en houdt rekening met de klimmen als je een route (GPX) importeert. Je kunt de innames verschuiven zoals je wilt.</p>
 
   <h3>Wordt mijn data geback-upt?</h3>
   <p>Als je bent ingelogd bij iCloud slaat CarbPlanner automatisch een back-up van je plannen,

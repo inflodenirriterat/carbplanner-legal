@@ -2,162 +2,187 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CarbPlanner — Race nutrition, planned to the minute</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarbPlanner – fuel for endurance sports</title>
 <link rel="canonical" href="https://carbplanner.app/">
-<meta name="description" content="CarbPlanner builds a minute-by-minute carbs, hydration and caffeine plan for every ride, run and race — so you never bonk.">
+<link rel="icon" type="image/png" href="./assets/icon.png">
+<link rel="apple-touch-icon" href="./assets/icon.png">
+<meta name="theme-color" content="#12444A">
+<meta name="apple-itunes-app" content="app-id=6788753507">
+<meta name="description" content="A schedule for gels, drinks and food on your long sessions. For running, cycling, cross-country skiing and other endurance sports.">
 <meta property="og:url" content="https://carbplanner.app/">
-<meta property="og:title" content="CarbPlanner">
-<meta property="og:description" content="Know exactly what to eat — and when. Minute-by-minute fueling for endurance athletes.">
+<meta property="og:title" content="CarbPlanner – fuel for endurance sports">
+<meta property="og:description" content="A schedule for gels, drinks and food on your long sessions. For running, cycling, cross-country skiing and other endurance sports.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://carbplanner.app/assets/shots/en/1.jpg">
+<meta property="og:image" content="https://carbplanner.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./assets/plusjakartasans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root{
-    --teal:#1B4D52; --tealD:#133840; --ink:#1C1814; --inkM:#4A4038; --inkL:#8A7E72;
-    --bg:#F8F7F5; --card:#FFFFFF; --border:#E4DDD6; --gold1:#E8C468; --gold2:#C4821A; --goldInk:#4A3208;
-  }
+  @font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url("./assets/plusjakartasans-latin.woff2") format("woff2");}
+  /* Appens färger. Gult är energi, blått är vätska, korall är knappen. */
+  :root{color-scheme:light;--teal:#12444A;--mut:#C5DCDD;--ink:#102225;--inkM:#435356;--line:#D3DDDC;
+    --carb:#F6BB4C;--drink:#8CC2F5;--cta:#F07A56;--ctaInk:#2B0D04;--mist:#D3E5E6;}
   *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased;}
-  img{max-width:100%;display:block;}
-  a{color:inherit;}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 22px;}
+  html{-webkit-text-size-adjust:100%;}
+  body{margin:0;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:18px;line-height:1.55;
+    color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  img{display:block;max-width:100%;}
+  h1,h2,p,ul{margin:0;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px;}
+  :focus-visible{outline:3px solid var(--carb);outline-offset:3px;border-radius:6px;}
 
-  /* HERO */
-  .hero{background:linear-gradient(170deg,var(--teal) 0%,var(--tealD) 100%);color:#fff;
-    padding:64px 0 72px;text-align:center;position:relative;overflow:hidden;}
-  .hero::after{content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;
-    background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.10),transparent 70%);pointer-events:none;}
-  .logo{width:112px;height:112px;margin:0 auto 22px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.35));}
-  h1{font-size:clamp(30px,5vw,50px);line-height:1.08;margin:.2em auto .35em;max-width:14ch;font-weight:800;letter-spacing:-.5px;}
-  .sub{font-size:clamp(16px,2.3vw,21px);color:rgba(255,255,255,.82);max-width:52ch;margin:0 auto 30px;}
-  .cta{display:inline-block;background:linear-gradient(135deg,var(--gold1),var(--gold2));color:var(--goldInk);
-    font-weight:800;font-size:18px;text-decoration:none;padding:15px 30px;border-radius:14px;
-    box-shadow:0 10px 26px rgba(0,0,0,.28);transition:transform .12s ease,box-shadow .12s ease;}
-  .cta:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,0,0,.34);}
-  .ctaNote{margin-top:14px;font-size:14px;color:rgba(255,255,255,.66);}
-  .heroShot{margin:44px auto 0;width:min(300px,72vw);border-radius:34px;
-    box-shadow:0 30px 70px rgba(0,0,0,.38);}
+  header{background:var(--teal);color:#fff;overflow:hidden;}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;}
+  .brand{display:flex;align-items:center;gap:11px;min-height:44px;font-weight:700;font-size:19px;letter-spacing:-.01em;color:#fff;text-decoration:none;}
+  .brand img{width:36px;height:36px;border-radius:9px;}
+  select{font:inherit;font-size:16px;color:#fff;background:#2A575C;border:0;border-radius:12px;min-height:44px;padding:0 12px;}
+  option{color:var(--ink);background:#fff;}
 
-  /* FEATURES */
-  .features{padding:64px 0 20px;}
-  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-  .fcard{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px 22px;}
-  .fcard .em{font-size:30px;line-height:1;}
-  .fcard h3{margin:14px 0 6px;font-size:19px;}
-  .fcard p{margin:0;color:var(--inkM);font-size:15px;}
+  .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;position:relative;}
+  .say{padding:88px 0 250px;}
+  h1{font-size:clamp(42px,6.2vw,78px);font-weight:700;letter-spacing:-.04em;line-height:1.03;text-wrap:balance;}
+  h1 b{display:block;font-weight:inherit;color:var(--carb);}
+  .sub{font-size:20px;color:var(--mut);max-width:31em;margin-top:24px;text-wrap:pretty;}
+  .cta{display:inline-flex;align-items:center;min-height:58px;margin-top:34px;padding:12px 28px;border-radius:16px;background:var(--cta);color:var(--ctaInk);
+    font-weight:700;font-size:18px;line-height:1.2;text-decoration:none;transition:transform .15s ease,background .15s ease;}
+  .cta:hover{background:#FF8D6A;}
+  .cta:active{transform:scale(.97);}
+  .cta:focus-visible{border-radius:16px;}
+  .note{font-size:16px;color:var(--mut);margin-top:14px;}
 
-  /* GALLERY */
-  .gallery{padding:56px 0 24px;text-align:center;}
-  .gallery h2{font-size:clamp(22px,3vw,30px);margin:0 0 30px;}
-  .shots{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
-  .shots img{width:min(240px,66vw);border-radius:26px;border:1px solid var(--border);
-    box-shadow:0 18px 44px rgba(20,20,20,.14);}
+  .phone{border:9px solid #0B1416;border-radius:50px;background:#0B1416;overflow:hidden;width:100%;max-width:330px;}
+  .phone img{width:100%;height:auto;border-radius:41px;}
+  .hero .phone{position:relative;z-index:2;justify-self:center;margin-top:44px;margin-bottom:-190px;align-self:start;box-shadow:0 30px 70px rgba(0,0,0,.34);}
 
-  /* FOOTER */
-  footer{background:var(--tealD);color:rgba(255,255,255,.8);margin-top:56px;padding:44px 0 40px;text-align:center;}
-  footer .tag{color:#fff;font-weight:700;font-size:18px;margin-bottom:14px;}
-  footer nav a{color:rgba(255,255,255,.85);text-decoration:none;margin:0 10px;font-size:15px;}
-  footer nav a:hover{text-decoration:underline;}
-  .disc{font-size:12.5px;color:rgba(255,255,255,.5);max-width:52ch;margin:18px auto 0;}
-  .langbar{margin-top:22px;}
-  .langbar select{font:inherit;font-size:14px;color:#fff;background:rgba(255,255,255,.10);
-    border:1px solid rgba(255,255,255,.22);border-radius:8px;padding:6px 10px;}
-  .copyright{margin-top:16px;font-size:12.5px;color:rgba(255,255,255,.45);}
+  /* Banan. En riktig rutt med sina intag, ritad som i appen. */
+  .course{position:relative;margin-top:-222px;height:222px;}
+  .course svg{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .course i{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--carb);box-shadow:0 0 0 3px var(--teal);transform:translate(-50%,-50%);animation:drop .5s cubic-bezier(.2,.9,.3,1.3) both;}
+  .course i.d{background:var(--drink);}
+  @keyframes drop{from{opacity:0;transform:translate(-50%,-190%);}}
 
-  @media (max-width:760px){ .fgrid{grid-template-columns:1fr;} .hero{padding:52px 0 60px;} }
+  .rows{padding-top:96px;padding-bottom:40px;display:grid;gap:88px;}
+  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:center;}
+  .row:nth-child(even) .stage{order:-1;}
+  h2{font-size:clamp(30px,3.7vw,46px);font-weight:700;letter-spacing:-.03em;line-height:1.1;text-wrap:balance;}
+  .row p,.sport p{margin-top:18px;color:var(--inkM);max-width:33em;text-wrap:pretty;}
+  .stage{border-radius:32px;height:540px;overflow:hidden;display:flex;justify-content:center;padding:44px 24px 0;}
+  .stage .phone{align-self:flex-start;flex-shrink:0;}
+  .stage.gold{background:var(--carb);} .stage.mist{background:var(--mist);} .stage.blue{background:var(--drink);}
+
+  .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;padding-top:64px;padding-bottom:104px;}
+  .more ul{list-style:none;padding:0;}
+  .more li{padding:18px 0;border-top:1px solid var(--line);font-weight:600;line-height:1.4;}
+  .more li:first-child{border-top:0;padding-top:0;}
+  .more h2,.sport h2{font-size:clamp(26px,2.8vw,34px);}
+  .more ul{margin-top:26px;}
+
+  footer{background:var(--teal);color:#fff;padding:80px 0 44px;}
+  footer h2{max-width:12em;}
+  footer h2 b{display:block;font-weight:inherit;color:var(--carb);}
+  .foot{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:72px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);font-size:16px;}
+  .foot a{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4);}
+  .small{font-size:15px;color:var(--mut);margin-top:14px;}
+
+  @media (max-width:860px){
+    body{font-size:17px;}
+    .hero{grid-template-columns:1fr;gap:0;}
+    .say{padding:52px 0 0;}
+    .sub{font-size:18px;}
+    .hero .phone{max-width:276px;margin-top:48px;margin-bottom:-250px;}
+    /* Kullen är tät här: telefonen står bakom den. */
+    .course{height:96px;margin-top:0;z-index:3;}
+    .course svg path:first-child{fill:#2F6467;fill-opacity:1;}
+    .rows{padding-top:64px;padding-bottom:24px;gap:64px;}
+    .row,.more{grid-template-columns:1fr;gap:30px;}
+    .row:nth-child(even) .stage{order:0;}
+    .stage{height:440px;padding-top:32px;border-radius:26px;}
+    .stage .phone{max-width:280px;}
+    .more{gap:56px;padding-top:48px;padding-bottom:72px;}
+    footer{padding-top:60px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 </style>
 </head>
 <body>
-
-  <header class="hero">
-    <div class="wrap">
-      <img class="logo" src="./assets/logo.png" alt="CarbPlanner">
-      <h1 data-i18n="heroH1">Know exactly what to eat — and when.</h1>
-      <p class="sub" data-i18n="heroSub">CarbPlanner builds a minute-by-minute carbs, hydration and caffeine plan for every ride, run and race — so you never bonk.</p>
-      <!-- CTA: plain button by design. Before launch, swap for Apple's OFFICIAL
-           localized "Download on the App Store" badge from Apple Marketing
-           Resources (developer.apple.com/app-store/marketing/guidelines). -->
-      <a class="cta" id="cta" href="https://apps.apple.com/app/id6788753507" data-i18n="cta">Download on the App Store</a>
-      <div class="ctaNote" data-i18n="ctaNote">Free 7-day trial · iPhone &amp; Apple Watch</div>
-      <img class="heroShot" data-shot="1" src="./assets/shots/en/1.jpg" alt="CarbPlanner fueling timeline">
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="./"><img src="./assets/icon.png" alt="" width="36" height="36">CarbPlanner</a>
+      <select id="langsel" aria-label="Language"></select>
     </div>
-  </header>
-
-  <section class="features">
-    <div class="wrap">
-      <div class="fgrid">
-        <div class="fcard"><div class="em">🎯</div><h3 data-i18n="f1t">Set your target</h3><p data-i18n="f1b">Tell it your session length and carbs per hour. CarbPlanner does the math.</p></div>
-        <div class="fcard"><div class="em">🧃</div><h3 data-i18n="f2t">Plan your fuel</h3><p data-i18n="f2b">Add the gels, bars, chews and bottles you'll actually carry — timed to the minute.</p></div>
-        <div class="fcard"><div class="em">⏱️</div><h3 data-i18n="f3t">Fuel on time</h3><p data-i18n="f3b">Live reminders, Apple Watch and Live Activity tell you exactly when to eat and drink.</p></div>
+    <div class="hero">
+      <div class="say">
+        <h1><span data-t="h1a">Know what to take.</span> <b data-t="h1b">And when.</b></h1>
+        <p class="sub" data-t="sub">CarbPlanner makes a schedule for gels, drinks and food on your long sessions. For running, cycling, cross-country skiing and other endurance sports.</p>
+        <a class="cta" href="https://apps.apple.com/app/id6788753507" data-t="cta">Download on the App Store</a>
+        <p class="note" data-t="note">Free for 7 days. For iPhone and Apple Watch.</p>
       </div>
+      <div class="phone"><img data-shot="plan" src="./assets/app/en/plan.jpg" width="603" height="1311" alt=""></div>
     </div>
-  </section>
+  </div>
+  <div class="course" aria-hidden="true"><svg viewBox="0 0 1000 222" preserveAspectRatio="none"><path d="M0 176.9L5 177.6L10 177.5L15 177.4L20 174.9L25 169.4L30 163.5L35 158.1L40 157.6L45 148.8L50 145.1L55 140.8L60 137.1L65 133.0L70 129.7L75 124.8L80 121.4L85 117.1L90 111.6L95 107.0L100 102.7L105 99.8L110 92.8L115 86.2L120 81.4L125 76.7L130 72.7L135 69.2L140 64.7L145 60.4L150 55.6L155 53.7L160 49.1L165 45.7L170 44.0L175 47.6L180 50.7L185 48.8L190 45.9L195 42.8L200 42.8L205 45.4L210 46.5L215 44.1L220 45.2L225 50.4L230 51.7L235 54.8L240 52.8L245 49.5L250 45.8L255 41.0L260 36.8L265 31.3L270 28.2L275 29.4L280 36.0L285 39.2L290 43.8L295 49.2L300 54.2L305 59.0L310 65.3L315 69.8L320 73.8L325 77.1L330 80.5L335 85.3L340 88.7L345 93.8L350 97.5L355 98.3L360 100.4L365 101.2L370 103.1L375 108.4L380 112.6L385 117.9L390 121.4L395 121.2L400 123.0L405 125.6L410 131.0L415 136.9L420 140.8L425 141.1L430 142.7L435 145.3L440 147.5L445 151.3L450 152.9L455 151.4L460 144.9L465 142.1L470 145.2L475 144.1L480 146.6L485 149.8L490 151.7L495 155.5L500 160.8L505 155.0L510 163.5L515 170.0L520 174.7L525 176.0L530 176.2L535 176.9L540 176.9L545 176.9L550 176.9L555 176.9L560 177.1L565 177.3L570 177.3L575 177.4L580 177.6L585 177.8L590 177.9L595 175.0L600 176.7L605 175.9L610 169.4L615 168.3L620 161.2L625 158.5L630 155.4L635 153.2L640 152.9L645 151.6L650 147.2L655 143.0L660 142.4L665 140.3L670 137.0L675 131.4L680 129.2L685 125.4L690 121.5L695 118.1L700 114.7L705 111.4L710 107.4L715 104.3L720 101.3L725 100.9L730 102.5L735 106.2L740 109.2L745 115.1L750 121.6L755 127.8L760 131.5L765 134.4L770 138.0L775 139.9L780 141.7L785 142.3L790 142.1L795 140.8L800 138.9L805 136.5L810 132.0L815 129.4L820 124.4L825 118.1L830 111.3L835 107.6L840 104.2L845 101.2L850 100.5L855 102.8L860 106.5L865 109.3L870 112.9L875 116.8L880 120.0L885 123.6L890 129.0L895 131.8L900 135.2L905 139.9L910 142.6L915 143.1L920 144.8L925 149.2L930 152.8L935 154.8L940 154.5L945 157.5L950 163.4L955 163.4L960 166.8L965 173.3L970 176.5L975 176.5L980 177.9L985 177.8L990 177.8L995 177.5L1000 177.1L1000 222L0 222Z" fill="#7FB3AF" fill-opacity=".34"/><path d="M0 176.9L5 177.6L10 177.5L15 177.4L20 174.9L25 169.4L30 163.5L35 158.1L40 157.6L45 148.8L50 145.1L55 140.8L60 137.1L65 133.0L70 129.7L75 124.8L80 121.4L85 117.1L90 111.6L95 107.0L100 102.7L105 99.8L110 92.8L115 86.2L120 81.4L125 76.7L130 72.7L135 69.2L140 64.7L145 60.4L150 55.6L155 53.7L160 49.1L165 45.7L170 44.0L175 47.6L180 50.7L185 48.8L190 45.9L195 42.8L200 42.8L205 45.4L210 46.5L215 44.1L220 45.2L225 50.4L230 51.7L235 54.8L240 52.8L245 49.5L250 45.8L255 41.0L260 36.8L265 31.3L270 28.2L275 29.4L280 36.0L285 39.2L290 43.8L295 49.2L300 54.2L305 59.0L310 65.3L315 69.8L320 73.8L325 77.1L330 80.5L335 85.3L340 88.7L345 93.8L350 97.5L355 98.3L360 100.4L365 101.2L370 103.1L375 108.4L380 112.6L385 117.9L390 121.4L395 121.2L400 123.0L405 125.6L410 131.0L415 136.9L420 140.8L425 141.1L430 142.7L435 145.3L440 147.5L445 151.3L450 152.9L455 151.4L460 144.9L465 142.1L470 145.2L475 144.1L480 146.6L485 149.8L490 151.7L495 155.5L500 160.8L505 155.0L510 163.5L515 170.0L520 174.7L525 176.0L530 176.2L535 176.9L540 176.9L545 176.9L550 176.9L555 176.9L560 177.1L565 177.3L570 177.3L575 177.4L580 177.6L585 177.8L590 177.9L595 175.0L600 176.7L605 175.9L610 169.4L615 168.3L620 161.2L625 158.5L630 155.4L635 153.2L640 152.9L645 151.6L650 147.2L655 143.0L660 142.4L665 140.3L670 137.0L675 131.4L680 129.2L685 125.4L690 121.5L695 118.1L700 114.7L705 111.4L710 107.4L715 104.3L720 101.3L725 100.9L730 102.5L735 106.2L740 109.2L745 115.1L750 121.6L755 127.8L760 131.5L765 134.4L770 138.0L775 139.9L780 141.7L785 142.3L790 142.1L795 140.8L800 138.9L805 136.5L810 132.0L815 129.4L820 124.4L825 118.1L830 111.3L835 107.6L840 104.2L845 101.2L850 100.5L855 102.8L860 106.5L865 109.3L870 112.9L875 116.8L880 120.0L885 123.6L890 129.0L895 131.8L900 135.2L905 139.9L910 142.6L915 143.1L920 144.8L925 149.2L930 152.8L935 154.8L940 154.5L945 157.5L950 163.4L955 163.4L960 166.8L965 173.3L970 176.5L975 176.5L980 177.9L985 177.8L990 177.8L995 177.5L1000 177.1" fill="none" stroke="#fff" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><i style="left:4%;top:71.0%;animation-delay:0.25s"></i><i class="d" style="left:13%;top:32.7%;animation-delay:0.32s"></i><i style="left:21%;top:20.9%;animation-delay:0.39s"></i><i class="d" style="left:33%;top:36.3%;animation-delay:0.46s"></i><i style="left:42%;top:63.4%;animation-delay:0.53s"></i><i style="left:55.00000000000001%;top:79.7%;animation-delay:0.60s"></i><i class="d" style="left:66%;top:64.2%;animation-delay:0.67s"></i><i style="left:76%;top:59.2%;animation-delay:0.74s"></i><i style="left:87%;top:50.9%;animation-delay:0.81s"></i><i class="d" style="left:95%;top:73.6%;animation-delay:0.88s"></i></div>
+</header>
 
-  <section class="gallery">
-    <div class="wrap">
-      <h2 data-i18n="shotsHeading">Built for endurance athletes</h2>
-      <div class="shots">
-        <img data-shot="1" src="./assets/shots/en/1.jpg" alt="CarbPlanner screenshot">
-        <img data-shot="2" src="./assets/shots/en/2.jpg" alt="CarbPlanner screenshot">
-        <img data-shot="3" src="./assets/shots/en/3.jpg" alt="CarbPlanner screenshot">
-      </div>
-    </div>
-  </section>
+<main>
+  <div class="wrap rows">
+    <section class="row">
+      <div><h2 data-t="liveT">A reminder when it’s time</h2><p data-t="liveB">Once you start, your next intake shows on the lock screen or your Apple Watch. You don’t have to do the maths or keep an eye on the clock.</p></div>
+      <div class="stage gold"><div class="phone"><img data-shot="live" src="./assets/app/en/live.jpg" width="603" height="1311" alt="" loading="lazy"></div></div>
+    </section>
+    <section class="row">
+      <div><h2 data-t="mapT">See your intakes on your course</h2><p data-t="mapB">Import your course as a GPX file and the plan takes the hills into account. You see where along the way to eat and drink, on a map or in 3D.</p></div>
+      <div class="stage mist"><div class="phone"><img data-shot="map" src="./assets/app/en/map.jpg" width="603" height="1311" alt="" loading="lazy"></div></div>
+    </section>
+    <section class="row">
+      <div><h2 data-t="loadT">Fuel up before race day</h2><p data-t="loadB">Got a longer race coming up? You can get help in the days before it. The app suggests how much sports drink you can have on top of your meals and reminds you about the bottles. What you eat is up to you.</p></div>
+      <div class="stage blue"><div class="phone"><img data-shot="load" src="./assets/app/en/load.jpg" width="603" height="1311" alt="" loading="lazy"></div></div>
+    </section>
+  </div>
+  <div class="wrap more">
+    <section class="sport"><h2 data-t="sportT">Made for long sessions</h2><p data-t="sportB">Running, trail running, road cycling, gravel, mountain biking, cross-country skiing and other endurance sports. If you do triathlon, you plan the bike and the run separately. The app helps most when you’re out for more than an hour or so.</p></section>
+    <section><h2 data-t="moreT">Also in the app</h2><ul id="more"><li>Search for products, scan the barcode or enter your own mix</li><li>Plan fluids and sodium for the heat and how hard you’re going</li><li>Save the plan and use it again next time</li><li>You don’t need an account</li></ul></section>
+  </div>
+</main>
 
-  <footer>
-    <div class="wrap">
-      <div class="tag" data-i18n="footerTagline">Fuel every ride, run &amp; race.</div>
-      <nav>
-        <a href="./support.html" data-i18n="support">Support</a> ·
-        <a href="./privacy.html" data-i18n="privacy">Privacy Policy</a> ·
-        <a href="./terms.html" data-i18n="terms">Terms of Service</a>
-      </nav>
-      <p class="disc" data-i18n="disc">General fueling guidance for healthy adults — not medical advice.</p>
-      <div class="langbar"><select id="langsel" aria-label="Language / Språk"></select></div>
-      <div class="copyright">© 2026 Carl Sonnebo</div>
-    </div>
-  </footer>
+<footer>
+  <div class="wrap">
+    <h2><span data-t="h1a">Know what to take.</span> <b data-t="h1b">And when.</b></h2>
+    <a class="cta" href="https://apps.apple.com/app/id6788753507" data-t="cta">Download on the App Store</a>
+    <p class="note" data-t="note">Free for 7 days. For iPhone and Apple Watch.</p>
+    <nav class="foot">
+      <a href="./support.html" data-t="support">Support</a>
+      <a href="./privacy.html" data-t="privacy">Privacy Policy</a>
+      <a href="./terms.html" data-t="terms">Terms of Service</a>
+    </nav>
+    <p class="small" data-t="disc">The app gives general advice for healthy adults. It is not medical advice.</p>
+    <p class="small">© 2026 Carl Sonnebo</p>
+  </div>
+</footer>
 
 <script>
 (function(){
-  var LANGS=['en','sv','es','fr','it','de','nl'];
   var NAMES={en:'English',sv:'Svenska',es:'Español',fr:'Français',it:'Italiano',de:'Deutsch',nl:'Nederlands'};
-  var T={
-    en:{heroH1:"Know exactly what to eat — and when.",heroSub:"CarbPlanner builds a minute-by-minute carbs, hydration and caffeine plan for every ride, run and race — so you never bonk.",cta:"Download on the App Store",ctaNote:"Free 7-day trial · iPhone & Apple Watch",f1t:"Set your target",f1b:"Tell it your session length and carbs per hour. CarbPlanner does the math.",f2t:"Plan your fuel",f2b:"Add the gels, bars, chews and bottles you'll actually carry — timed to the minute.",f3t:"Fuel on time",f3b:"Live reminders, Apple Watch and Live Activity tell you exactly when to eat and drink.",shotsHeading:"Built for endurance athletes",footerTagline:"Fuel every ride, run & race.",disc:"General fueling guidance for healthy adults — not medical advice.",support:"Support",privacy:"Privacy Policy",terms:"Terms of Service"},
-    sv:{heroH1:"Vet exakt vad du ska äta — och när.",heroSub:"CarbPlanner bygger en minutplan för kolhydrater, vätska och koffein till varje pass, lopp och tävling — så att du aldrig går in i väggen.",cta:"Ladda ned på App Store",ctaNote:"7 dagars gratis prova-på · iPhone & Apple Watch",f1t:"Sätt ditt mål",f1b:"Ange passets längd och kolhydrater per timme. CarbPlanner räknar.",f2t:"Planera ditt intag",f2b:"Lägg till gels, bars, chews och flaskor du faktiskt bär med dig — inplanerade minut för minut.",f3t:"Få i dig energin i tid",f3b:"Live-påminnelser, Apple Watch och Live Activity säger exakt när du ska äta och dricka.",shotsHeading:"Byggd för uthållighetsidrottare",footerTagline:"Energi till varje pass, lopp och tävling.",disc:"Generella energiråd för friska vuxna — inte medicinsk rådgivning.",support:"Support",privacy:"Integritetspolicy",terms:"Användarvillkor"},
-    es:{heroH1:"Sabes exactamente qué comer — y cuándo.",heroSub:"CarbPlanner crea un plan minuto a minuto de carbohidratos, hidratación y cafeína para cada entrenamiento, carrera y competición — para que nunca te dé la pájara.",cta:"Descárgalo en el App Store",ctaNote:"Prueba gratis de 7 días · iPhone y Apple Watch",f1t:"Fija tu objetivo",f1b:"Indica la duración y los carbohidratos por hora. CarbPlanner calcula.",f2t:"Planifica tu avituallamiento",f2b:"Añade geles, barritas, gominolas y bidones que de verdad llevas — programados minuto a minuto.",f3t:"Repón a tiempo",f3b:"Avisos en directo, Apple Watch y Live Activity te dicen cuándo comer y beber.",shotsHeading:"Hecho para atletas de resistencia",footerTagline:"Energía para cada entrenamiento, carrera y competición.",disc:"Consejos de nutrición generales para adultos sanos — no es consejo médico.",support:"Soporte",privacy:"Política de privacidad",terms:"Términos del servicio"},
-    fr:{heroH1:"Tu sais exactement quoi manger — et quand.",heroSub:"CarbPlanner crée un plan minute par minute de glucides, hydratation et caféine pour chaque sortie, course et compétition — pour ne jamais avoir la fringale.",cta:"Télécharger dans l'App Store",ctaNote:"Essai gratuit de 7 jours · iPhone & Apple Watch",f1t:"Définis ton objectif",f1b:"Indique la durée et les glucides par heure. CarbPlanner calcule.",f2t:"Planifie ta nutrition",f2b:"Ajoute gels, barres, gommes et bidons que tu emportes — programmés minute par minute.",f3t:"Ravitaille-toi à temps",f3b:"Rappels en direct, Apple Watch et Live Activity t'indiquent quand manger et boire.",shotsHeading:"Conçu pour les athlètes d'endurance",footerTagline:"De l'énergie pour chaque sortie, course et compétition.",disc:"Conseils nutritionnels généraux pour adultes en bonne santé — pas un avis médical.",support:"Assistance",privacy:"Politique de confidentialité",terms:"Conditions d'utilisation"},
-    it:{heroH1:"Sai esattamente cosa mangiare — e quando.",heroSub:"CarbPlanner crea un piano minuto per minuto di carboidrati, idratazione e caffeina per ogni allenamento, corsa e gara — così non crolli mai.",cta:"Scarica su App Store",ctaNote:"Prova gratuita di 7 giorni · iPhone e Apple Watch",f1t:"Imposta l'obiettivo",f1b:"Indica durata e carboidrati all'ora. CarbPlanner calcola.",f2t:"Pianifica il rifornimento",f2b:"Aggiungi gel, barrette, chews e borracce che porti davvero — programmati minuto per minuto.",f3t:"Rifornisciti in tempo",f3b:"Promemoria live, Apple Watch e Live Activity ti dicono quando mangiare e bere.",shotsHeading:"Fatto per atleti di endurance",footerTagline:"Energia per ogni allenamento, corsa e gara.",disc:"Consigli nutrizionali generali per adulti sani — non è un parere medico.",support:"Assistenza",privacy:"Informativa sulla privacy",terms:"Termini di servizio"},
-    de:{heroH1:"Immer genau wissen, was du isst — und wann.",heroSub:"CarbPlanner erstellt einen minutengenauen Plan für Kohlenhydrate, Trinken und Koffein für jede Einheit, jeden Lauf und jedes Rennen — damit du nie einbrichst.",cta:"Laden im App Store",ctaNote:"7 Tage kostenlos testen · iPhone & Apple Watch",f1t:"Ziel festlegen",f1b:"Gib Dauer und Kohlenhydrate pro Stunde ein. CarbPlanner rechnet.",f2t:"Verpflegung planen",f2b:"Füge Gels, Riegel, Kaubonbons und Flaschen hinzu, die du wirklich dabeihast — minutengenau geplant.",f3t:"Rechtzeitig tanken",f3b:"Live-Erinnerungen, Apple Watch und Live Activity sagen dir genau, wann.",shotsHeading:"Für Ausdauersportler gemacht",footerTagline:"Energie für jede Einheit, jeden Lauf, jedes Rennen.",disc:"Allgemeine Verpflegungstipps für gesunde Erwachsene — keine medizinische Beratung.",support:"Support",privacy:"Datenschutzrichtlinie",terms:"Nutzungsbedingungen"},
-    nl:{heroH1:"Weet precies wat je moet eten — en wanneer.",heroSub:"CarbPlanner maakt een minuut-voor-minuut plan voor koolhydraten, hydratatie en cafeïne voor elke rit, loop en wedstrijd — zodat je nooit de man met de hamer tegenkomt.",cta:"Download in de App Store",ctaNote:"7 dagen gratis proberen · iPhone & Apple Watch",f1t:"Stel je doel in",f1b:"Geef duur en koolhydraten per uur op. CarbPlanner rekent.",f2t:"Plan je voeding",f2b:"Voeg gels, repen, chews en bidons toe die je echt meeneemt — minuut voor minuut ingepland.",f3t:"Tank op tijd bij",f3b:"Live-herinneringen, Apple Watch en Live Activity zeggen precies wanneer.",shotsHeading:"Gemaakt voor duursporters",footerTagline:"Energie voor elke rit, loop en wedstrijd.",disc:"Algemeen voedingsadvies voor gezonde volwassenen — geen medisch advies.",support:"Support",privacy:"Privacybeleid",terms:"Gebruiksvoorwaarden"}
-  };
+  var T={"en":{"title":"CarbPlanner – fuel for endurance sports","desc":"A schedule for gels, drinks and food on your long sessions. For running, cycling, cross-country skiing and other endurance sports.","h1a":"Know what to take.","h1b":"And when.","sub":"CarbPlanner makes a schedule for gels, drinks and food on your long sessions. For running, cycling, cross-country skiing and other endurance sports.","cta":"Download on the App Store","note":"Free for 7 days. For iPhone and Apple Watch.","drink":"Drink","food":"Food","liveT":"A reminder when it’s time","liveB":"Once you start, your next intake shows on the lock screen or your Apple Watch. You don’t have to do the maths or keep an eye on the clock.","mapT":"See your intakes on your course","mapB":"Import your course as a GPX file and the plan takes the hills into account. You see where along the way to eat and drink, on a map or in 3D.","loadT":"Fuel up before race day","loadB":"Got a longer race coming up? You can get help in the days before it. The app suggests how much sports drink you can have on top of your meals and reminds you about the bottles. What you eat is up to you.","moreT":"Also in the app","more":["Search for products, scan the barcode or enter your own mix","Plan fluids and sodium for the heat and how hard you’re going","Save the plan and use it again next time","You don’t need an account"],"sportT":"Made for long sessions","sportB":"Running, trail running, road cycling, gravel, mountain biking, cross-country skiing and other endurance sports. If you do triathlon, you plan the bike and the run separately. The app helps most when you’re out for more than an hour or so.","disc":"The app gives general advice for healthy adults. It is not medical advice.","support":"Support","privacy":"Privacy Policy","terms":"Terms of Service","lang":"Language"},"sv":{"title":"CarbPlanner – energi för uthållighetsidrott","desc":"Ett schema för gel, dryck och mat på dina långa pass. För löpning, cykling, längdskidor och annan uthållighetsidrott.","h1a":"Vet vad du ska ta.","h1b":"Och när.","sub":"CarbPlanner gör ett schema för gel, dryck och mat på dina långa pass. För löpning, cykling, längdskidor och annan uthållighetsidrott.","cta":"Ladda ned i App Store","note":"Gratis i 7 dagar. För iPhone och Apple Watch.","drink":"Dryck","food":"Mat","liveT":"En påminnelse när det är dags","liveB":"När du startar passet ser du nästa intag på låsskärmen eller på din Apple Watch. Du behöver inte räkna eller hålla koll på tiden själv.","mapT":"Se intagen på din bana","mapB":"Hämta in banan som GPX-fil, så tar planen hänsyn till backarna. Du ser var längs vägen du ska äta och dricka, på karta eller i 3D.","loadT":"Fyll på redan före loppet","loadB":"Ska du köra ett längre lopp kan du få hjälp dagarna innan. Appen föreslår hur mycket sportdryck du kan dricka utöver maten och påminner dig om flaskorna. Vad du äter bestämmer du själv.","moreT":"Det här finns också","more":["Sök bland produkter, skanna streckkoden eller lägg in din egen blandning","Planera vätska och salt efter värme och hur hårt du kör","Spara planen och använd den igen nästa gång","Du behöver inget konto"],"sportT":"Gjord för långa pass","sportB":"Löpning, trail, landsväg, gravel, MTB, längdskidor och annan uthållighetsidrott. Tränar du triathlon planerar du cyklingen och löpningen var för sig. Appen gör mest nytta när du är ute längre än en dryg timme.","disc":"Appen ger allmänna råd för friska vuxna. Det är inte medicinsk rådgivning.","support":"Support","privacy":"Integritetspolicy","terms":"Användarvillkor","lang":"Språk"},"es":{"title":"CarbPlanner – energía para deportes de resistencia","desc":"Un plan de geles, bebida y comida para tus salidas largas. Para correr, bici, esquí de fondo y otros deportes de resistencia.","h1a":"Qué tomar.","h1b":"Y cuándo.","sub":"CarbPlanner prepara un plan de geles, bebida y comida para tus salidas largas. Para correr, bici, esquí de fondo y otros deportes de resistencia.","cta":"Descargar en el App Store","note":"Gratis durante 7 días. Para iPhone y Apple Watch.","drink":"Bebida","food":"Comida","liveT":"Un aviso cuando toca","liveB":"Cuando empiezas, ves la siguiente toma en la pantalla de bloqueo o en tu Apple Watch. No tienes que hacer cálculos ni estar pendiente del reloj.","mapT":"Tus tomas, en tu recorrido","mapB":"Importa el recorrido en GPX y el plan tiene en cuenta las subidas. Ves en qué punto te toca comer y beber, en el mapa o en 3D.","loadT":"Empieza a cargar antes de la carrera","loadB":"¿Tienes una carrera más larga? La app puede ayudarte ya desde los días previos. Te sugiere cuánta bebida deportiva puedes tomar además de las comidas y te recuerda los bidones. Lo que comes lo decides tú.","moreT":"También puedes","more":["Buscar productos, escanear el código de barras o añadir tu propia mezcla","Planificar líquido y sodio según el calor y la intensidad","Guardar el plan y volver a usarlo la próxima vez","Usarla sin crear una cuenta"],"sportT":"Hecha para salidas largas","sportB":"Correr, trail running, bici de carretera, gravel, mountain bike, esquí de fondo y otros deportes de resistencia. Si haces triatlón, planificas la bici y la carrera a pie por separado. La app te sirve sobre todo cuando sales más de una hora larga.","disc":"La app da consejos generales para adultos sanos. No es asesoramiento médico.","support":"Soporte","privacy":"Política de privacidad","terms":"Términos del servicio","lang":"Idioma"},"fr":{"title":"CarbPlanner – l’énergie pour les sports d’endurance","desc":"Un programme de gels, de boissons et d’aliments pour tes sorties longues. Course à pied, vélo, ski de fond et autres sports d’endurance.","h1a":"Quoi prendre.","h1b":"Et quand.","sub":"CarbPlanner prépare un programme de gels, de boissons et d’aliments pour tes sorties longues. Course à pied, vélo, ski de fond et autres sports d’endurance.","cta":"Télécharger dans l’App Store","note":"Gratuit pendant 7 jours. Pour iPhone et Apple Watch.","drink":"Boisson","food":"Aliments","liveT":"Un rappel au bon moment","liveB":"Une fois parti, tu vois ta prochaine prise sur l’écran verrouillé ou sur ton Apple Watch. Pas besoin de calculer ni de surveiller l’heure.","mapT":"Tes prises sur ton parcours","mapB":"Importe ton parcours en GPX et le plan tient compte des montées. Tu vois où manger et boire en chemin, sur la carte ou en 3D.","loadT":"Fais le plein avant la course","loadB":"Tu prépares une course plus longue ? L’app peut aussi t’aider les jours d’avant. Elle te propose une quantité de boisson d’effort à prendre en plus des repas et te rappelle tes bidons. Ce que tu manges, c’est toi qui vois.","moreT":"Tu peux aussi","more":["Chercher un produit, scanner son code-barres ou ajouter ton propre mélange","Prévoir l’eau et le sodium selon la chaleur et l’intensité","Enregistrer ton plan et le réutiliser la prochaine fois","T’en servir sans créer de compte"],"sportT":"Faite pour les sorties longues","sportB":"Course à pied, trail, vélo de route, gravel, VTT, ski de fond et autres sports d’endurance. Si tu fais du triathlon, tu planifies le vélo et la course séparément. L’app est surtout utile quand tu pars pour plus d’une bonne heure.","disc":"L’app donne des conseils généraux pour adultes en bonne santé. Ce n’est pas un avis médical.","support":"Assistance","privacy":"Politique de confidentialité","terms":"Conditions d’utilisation","lang":"Langue"},"it":{"title":"CarbPlanner – energia per gli sport di endurance","desc":"Un programma di gel, bevande e cibo per le tue uscite lunghe. Per corsa, ciclismo, sci di fondo e altri sport di endurance.","h1a":"Cosa prendere.","h1b":"E quando.","sub":"CarbPlanner prepara un programma di gel, bevande e cibo per le tue uscite lunghe. Per corsa, ciclismo, sci di fondo e altri sport di endurance.","cta":"Scarica su App Store","note":"Gratis per 7 giorni. Per iPhone e Apple Watch.","drink":"Bevande","food":"Cibo","liveT":"Un promemoria al momento giusto","liveB":"Quando parti, vedi la prossima assunzione sulla schermata di blocco o su Apple Watch. Non devi fare calcoli né tenere d’occhio l’ora.","mapT":"Le assunzioni sul tuo percorso","mapB":"Importa il percorso in GPX e il piano tiene conto delle salite. Vedi dove mangiare e bere lungo la strada, sulla mappa o in 3D.","loadT":"Fai il pieno prima della gara","loadB":"Hai in programma una gara più lunga? L’app può aiutarti già nei giorni prima. Ti suggerisce quanta bevanda sportiva puoi bere oltre ai pasti e ti ricorda le borracce. Cosa mangiare lo decidi tu.","moreT":"Nell’app puoi anche","more":["Cercare un prodotto, scansionare il codice a barre o inserire la tua miscela","Pianificare liquidi e sodio in base al caldo e all’intensità","Salvare il piano e riutilizzarlo la prossima volta","Fare tutto senza un account"],"sportT":"Fatta per le uscite lunghe","sportB":"Corsa, trail running, bici da strada, gravel, mountain bike, sci di fondo e altri sport di endurance. Se fai triathlon, pianifichi la bici e la corsa separatamente. L’app ti è utile soprattutto quando stai fuori più di un’oretta.","disc":"L’app dà consigli generali per adulti sani. Non è un parere medico.","support":"Assistenza","privacy":"Informativa sulla privacy","terms":"Termini di servizio","lang":"Lingua"},"de":{"title":"CarbPlanner – Energie für Ausdauersport","desc":"Ein Zeitplan für Gels, Getränke und Essen auf deinen langen Einheiten. Für Laufen, Radfahren, Langlauf und anderen Ausdauersport.","h1a":"Was du nimmst.","h1b":"Und wann.","sub":"CarbPlanner macht dir einen Zeitplan für Gels, Getränke und Essen auf langen Einheiten. Für Laufen, Radfahren, Langlauf und anderen Ausdauersport.","cta":"Laden im App Store","note":"7 Tage kostenlos. Für iPhone und Apple Watch.","drink":"Trinken","food":"Essen","liveT":"Eine Erinnerung, wenn es Zeit ist","liveB":"Sobald du startest, siehst du auf dem Sperrbildschirm oder deiner Apple Watch, was als Nächstes dran ist. Du musst nichts ausrechnen und nicht auf die Uhr achten.","mapT":"Deine Verpflegung auf der Strecke","mapB":"Importiere die Strecke als GPX-Datei, dann berücksichtigt der Plan die Anstiege. Du siehst auf der Karte oder in 3D, wo du unterwegs isst und trinkst.","loadT":"Schon vor dem Rennen auffüllen","loadB":"Steht ein längeres Rennen an, hilft dir die App schon in den Tagen davor. Sie schlägt vor, wie viel Sportgetränk du zusätzlich zum Essen trinken kannst, und erinnert dich an die Flaschen. Was du isst, entscheidest du selbst.","moreT":"Außerdem dabei","more":["Produkte suchen, Barcode scannen oder die eigene Mischung eintragen","Flüssigkeit und Natrium nach Hitze und Intensität planen","Plan speichern und beim nächsten Mal wieder verwenden","Du brauchst kein Konto"],"sportT":"Gemacht für lange Einheiten","sportB":"Laufen, Trailrunning, Rennrad, Gravel, Mountainbike, Langlauf und anderer Ausdauersport. Beim Triathlon planst du Radfahren und Laufen getrennt. Am meisten bringt dir die App, wenn du länger als eine gute Stunde unterwegs bist.","disc":"Die App gibt allgemeine Ratschläge für gesunde Erwachsene. Sie ersetzt keine medizinische Beratung.","support":"Support","privacy":"Datenschutzerklärung","terms":"Nutzungsbedingungen","lang":"Sprache"},"nl":{"title":"CarbPlanner – energie voor duursport","desc":"Een schema voor gels, drank en eten op je lange trainingen. Voor hardlopen, fietsen, langlaufen en andere duursport.","h1a":"Weet wat je neemt.","h1b":"En wanneer.","sub":"CarbPlanner maakt een schema voor gels, drank en eten op je lange trainingen. Voor hardlopen, fietsen, langlaufen en andere duursport.","cta":"Download in de App Store","note":"7 dagen gratis. Voor iPhone en Apple Watch.","drink":"Drinken","food":"Eten","liveT":"Een herinnering als het tijd is","liveB":"Als je begint, zie je op je toegangsscherm of Apple Watch wat je hierna neemt. Je hoeft niet te rekenen of op de klok te letten.","mapT":"Je voeding op je route","mapB":"Importeer je route als GPX-bestand, dan houdt het plan rekening met de klimmen. Je ziet waar je onderweg eet en drinkt, op de kaart of in 3D.","loadT":"Vul al aan vóór de wedstrijd","loadB":"Komt er een langere wedstrijd aan? Dan kan de app je al in de dagen ervoor helpen. Je krijgt een voorstel voor hoeveel sportdrank je naast je eten kunt drinken, en een herinnering voor je bidons. Wat je eet, bepaal je zelf.","moreT":"Dit kan ook","more":["Producten zoeken, de streepjescode scannen of je eigen mix invoeren","Vocht en natrium plannen op basis van de warmte en hoe hard je gaat","Je plan bewaren en de volgende keer opnieuw gebruiken","Je hebt geen account nodig"],"sportT":"Gemaakt voor lange trainingen","sportB":"Hardlopen, trailrunning, wielrennen, gravel, mountainbiken, langlaufen en andere duursport. Doe je aan triatlon, dan plan je het fietsen en het lopen apart. Je hebt het meest aan de app als je langer dan een dik uur onderweg bent.","disc":"De app geeft algemeen advies voor gezonde volwassenen. Het is geen medisch advies.","support":"Support","privacy":"Privacybeleid","terms":"Gebruiksvoorwaarden","lang":"Taal"}};
+  var LANGS=Object.keys(NAMES).filter(function(l){return T[l];});
   function pick(){
-    try{var s=localStorage.getItem('cp-lang');if(s&&LANGS.indexOf(s)>=0)return s;}catch(e){}
+    try{var s=localStorage.getItem('cp-lang');if(LANGS.indexOf(s)>=0)return s;}catch(e){}
     var navs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
     for(var i=0;i<navs.length;i++){var c=(navs[i]||'').slice(0,2).toLowerCase();if(LANGS.indexOf(c)>=0)return c;}
-    return 'en';
+    return T.en?'en':LANGS[0];
   }
-  function apply(lang){
-    var map=T[lang]||T.en;
-    document.documentElement.lang=lang;
-    var els=document.querySelectorAll('[data-i18n]');
-    for(var i=0;i<els.length;i++){var k=els[i].getAttribute('data-i18n');if(map[k]!=null)els[i].textContent=map[k];}
-    var shots=document.querySelectorAll('[data-shot]');
-    for(var j=0;j<shots.length;j++){var n=shots[j].getAttribute('data-shot');shots[j].src='./assets/shots/'+lang+'/'+n+'.jpg';}
-    var sel=document.getElementById('langsel');if(sel)sel.value=lang;
+  var sel=document.getElementById('langsel');
+  function apply(l){
+    var m=T[l];document.documentElement.lang=l;document.title=m.title;sel.value=l;sel.setAttribute('aria-label',m.lang);
+    document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=m[e.dataset.t];});
+    document.getElementById('more').replaceChildren.apply(document.getElementById('more'),m.more.map(function(x){var li=document.createElement('li');li.textContent=x;return li;}));
+    document.querySelectorAll('[data-shot]').forEach(function(e){e.src='./assets/app/'+l+'/'+e.dataset.shot+'.jpg';});
   }
-  function init(){
-    var sel=document.getElementById('langsel');
-    if(sel){
-      for(var i=0;i<LANGS.length;i++){var o=document.createElement('option');o.value=LANGS[i];o.textContent=NAMES[LANGS[i]];sel.appendChild(o);}
-      sel.addEventListener('change',function(){try{localStorage.setItem('cp-lang',sel.value);}catch(e){}apply(sel.value);});
-    }
-    apply(pick());
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+  LANGS.forEach(function(l){var o=document.createElement('option');o.value=l;o.textContent=NAMES[l];sel.appendChild(o);});
+  sel.addEventListener('change',function(){try{localStorage.setItem('cp-lang',sel.value);}catch(e){}apply(sel.value);});
+  apply(pick());
 })();
 </script>
 </body>

@@ -6,38 +6,44 @@
 <title>Privacy Policy — CarbPlanner</title>
 <link rel="canonical" href="https://carbplanner.app/privacy.html">
 <style>
-  :root{color-scheme:light dark;}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    max-width:680px;margin:0 auto;padding:32px 20px 80px;line-height:1.6;color:#1C1528;background:#F6F4FA;}
-  h1{font-size:26px;margin-bottom:4px;}
-  .updated{color:#6b6478;font-size:14px;margin-bottom:32px;}
-  h2{font-size:19px;margin-top:36px;margin-bottom:8px;}
-  p,li{font-size:15px;}
+  @font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url("./assets/plusjakartasans-latin.woff2") format("woff2");}
+  :root{color-scheme:light dark;--ink:#102225;--mut:#435356;--bg:#fff;--soft:#F1F6F6;--line:#D3DDDC;--link:#133840;}
+  *{box-sizing:border-box;}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    margin:0 auto;padding:0 22px 72px;max-width:724px;line-height:1.6;color:var(--ink);background:var(--bg);
+    -webkit-font-smoothing:antialiased;overflow-wrap:break-word;}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;background:#12444A;
+    margin:0 calc(50% - 50vw) 40px;padding:14px max(22px,calc(50vw - 340px));}
+  .top a{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none;}
+  .top img{width:32px;height:32px;border-radius:8px;}
+  h1{font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:0 0 6px;}
+  .updated{color:var(--mut);font-size:15px;margin:0 0 32px;}
+  h2{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.3;margin:40px 0 8px;}
+  h3{font-size:17px;font-weight:700;line-height:1.35;margin:26px 0 4px;}
+  p,li{font-size:16px;}
   ul{padding-left:20px;}
-  a{color:#4A3B7A;}
-  .card{background:#fff;border-radius:14px;padding:20px 22px;margin-top:24px;}
-  footer{margin-top:48px;font-size:13px;color:#8A7E72;text-align:center;}
-  .langbar{display:flex;justify-content:flex-end;margin-bottom:8px;}
-  .langbar select{font:inherit;font-size:14px;color:inherit;background:#fff;border:1px solid #d9d3e6;
-    border-radius:8px;padding:5px 8px;}
+  a{color:var(--link);text-underline-offset:3px;}
+  .card{background:var(--soft);border-radius:18px;padding:8px 22px;margin-top:24px;}
+  .contact{font-size:18px;font-weight:600;}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut);}
+  .langbar{margin:0;}
+  .langbar select{font:inherit;font-size:16px;color:#fff;background:#2A575C;border:0;border-radius:12px;min-height:44px;padding:0 12px;}
+  .langbar option{color:#102225;background:#fff;}
+  :focus-visible{outline:3px solid #F07A56;outline-offset:3px;}
   [data-lang]{display:none;}
   [data-lang].active{display:block;}
-  @media (prefers-color-scheme: dark){
-    body{background:#151020;color:#EDE8F5;}
-    .card{background:#211A33;}
-    .updated,footer{color:#9d94b5;}
-    a{color:#B7A6F0;}
-    .langbar select{background:#211A33;border-color:#3a3150;}
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#EAF2F2;--mut:#A9BDBF;--bg:#081416;--soft:#132A2E;--line:#24393D;--link:#A5DBE0;}
   }
 </style>
 </head>
 <body>
-  <div class="langbar"><select id="langsel" aria-label="Language / Språk"></select></div>
+  <!--site-top--><div class="top"><a href="./"><img src="./assets/icon.png" alt="" width="32" height="32">CarbPlanner</a><div class="langbar"><select id="langsel" aria-label="Language / Språk"></select></div></div><!--/site-top-->
 
   <!-- ===================== ENGLISH ===================== -->
   <div data-lang="en" data-title="Privacy Policy — CarbPlanner">
   <h1>Privacy Policy</h1>
-  <p class="updated">CarbPlanner · Last updated August 21, 2026</p>
+  <p class="updated">CarbPlanner · Last updated December 25, 2026</p>
 
   <div class="card">
     <p>CarbPlanner is an endurance-fueling planner built to run almost entirely on your device. This
@@ -72,6 +78,8 @@
   <p>Deleting the app removes the on-device copy. Your iCloud backup stays in your Apple account
   until you delete it there (for example in iCloud Drive) or remove the app's iCloud data from your
   device settings.</p>
+  <p data-added="carbload-1.25">If you use carbohydrate loading, the app asks for your body weight so it can work out how many bottles of sports drink to suggest. Your weight is stored on your device and in your own iCloud backup, like everything else you enter, and it is part of a backup file if you export one yourself. It is never included when you share a session or plan, never part of the anonymous usage statistics, and we never receive it. If you don't want to enter it, everything else in the app works without it. The same weight is used if you let the app plan what to take before the start.</p>
+
 
   <h2>Routes (GPX files)</h2>
   <p data-added="maps-2026-08-01">If you import a route file (GPX, TCX or FIT) to plan fueling around terrain (climbs, descents), the file is parsed entirely on your device to build your plan. The file itself is never uploaded. Routes you save stay on your device and in your own iCloud backup. See <em>Maps and elevation</em> below for what happens when you open the map or fetch elevation for a route.</p>
@@ -134,7 +142,7 @@
   understand feature usage:</p>
   <ul>
     <li><strong>Aptabase</strong> — anonymous product-usage analytics (e.g. which screens are opened).
-    Aptabase does not use any persistent identifier tied to you or your device. See
+    <span data-added="usage-stats-1.26">The app sends a random number with each event, created when the app is installed, so that we can count installations. It is not your device ID or advertising ID, it contains nothing about who you are, and it disappears when you delete the app. The events also show the length and carb target of a session. Versions up to 1.24 also sent your answers to the questions about your stomach, how a session felt and how much of the plan you managed to take in. Newer versions only send that a question was answered, never the answer.</span> See
     <a href="https://aptabase.com/legal" target="_blank" rel="noopener">Aptabase's privacy documentation</a>.</li>
     <li><strong>Sentry</strong> — crash and error reports containing technical details (e.g. a stack
     trace) to help us fix bugs. We do not configure Sentry to collect personal information. See
@@ -203,7 +211,7 @@
   <!-- ===================== SVENSKA ===================== -->
   <div data-lang="sv" data-title="Integritetspolicy — CarbPlanner">
   <h1>Integritetspolicy</h1>
-  <p class="updated">CarbPlanner · Senast uppdaterad 21 augusti 2026</p>
+  <p class="updated">CarbPlanner · Senast uppdaterad 25 december 2026</p>
 
   <div class="card">
     <p>CarbPlanner är en planerare för energiintag under uthållighetsträning, byggd för att köras
@@ -237,6 +245,8 @@
   <p>Om du raderar appen tas kopian på enheten bort. Din iCloud-säkerhetskopia ligger kvar i ditt
   Apple-konto tills du raderar den där (till exempel i iCloud Drive) eller tar bort appens
   iCloud-data i enhetens inställningar.</p>
+  <p data-added="carbload-1.25">Om du använder kolhydratladdning frågar appen efter din kroppsvikt för att kunna räkna ut hur många flaskor sportdryck den ska föreslå. Vikten sparas på din enhet och i din egen iCloud-säkerhetskopia, precis som allt annat du matar in, och ingår i säkerhetskopiefilen om du själv exporterar en. Den följer aldrig med när du delar ett pass eller en plan, ingår aldrig i den anonyma användningsstatistiken, och vi får den aldrig. Vill du inte ange den fungerar allt annat i appen ändå. Samma vikt används om du låter appen planera vad du tar före start.</p>
+
 
   <h2>Rutter (GPX-filer)</h2>
   <p data-added="maps-2026-08-01">Om du importerar en ruttfil (GPX, TCX eller FIT) för att planera intaget efter terrängen (stigningar, utförskörning) tolkas filen helt på din enhet när planen byggs. Själva filen laddas aldrig upp. Rutter du sparar stannar på din enhet och i din egen iCloud-säkerhetskopia. Se <em>Kartor och höjddata</em> nedan för vad som händer när du öppnar kartan eller hämtar höjddata till en rutt.</p>
@@ -299,7 +309,7 @@
   oss rätta fel och förstå hur funktioner används:</p>
   <ul>
     <li><strong>Aptabase</strong> — anonym analys av produktanvändning (t.ex. vilka skärmar som
-    öppnas). Aptabase använder ingen bestående identifierare kopplad till dig eller din enhet. Se
+    öppnas). <span data-added="usage-stats-1.26">Appen skickar med ett slumpat nummer i varje händelse, skapat när appen installeras, så att vi kan räkna installationer. Det är inte ditt enhets-id eller annons-id, det säger ingenting om vem du är, och det försvinner när du raderar appen. Händelserna visar också hur långt ett pass är och dess kolhydratmål. Versioner till och med 1.24 skickade även dina svar på frågorna om magen, hur ett pass kändes och hur mycket av planen du fick i dig. Nyare versioner skickar bara att en fråga besvarades, aldrig svaret.</span> Se
     <a href="https://aptabase.com/legal" target="_blank" rel="noopener">Aptabases integritetsdokumentation</a>.</li>
     <li><strong>Sentry</strong> — krasch- och felrapporter med tekniska detaljer (t.ex. ett
     stackspår) för att hjälpa oss rätta fel. Vi konfigurerar inte Sentry att samla in
@@ -369,7 +379,7 @@
   <!-- ===================== ESPAÑOL ===================== -->
   <div data-lang="es" data-title="Política de privacidad — CarbPlanner">
   <h1>Política de privacidad</h1>
-  <p class="updated">CarbPlanner · Última actualización: 21 de agosto de 2026</p>
+  <p class="updated">CarbPlanner · Última actualización: 25 de diciembre de 2026</p>
 
   <div class="card">
     <p>CarbPlanner es un planificador de nutrición para deportes de resistencia diseñado para
@@ -404,6 +414,8 @@
   <p>Al eliminar la app se borra la copia del dispositivo. Tu copia de seguridad de iCloud permanece
   en tu cuenta de Apple hasta que la elimines allí (por ejemplo en iCloud Drive) o borres los datos
   de iCloud de la app en los ajustes de tu dispositivo.</p>
+  <p data-added="carbload-1.25">Si usas la carga de carbohidratos, la app te pide tu peso corporal para calcular cuántas botellas de bebida deportiva sugerir. El peso se guarda en tu dispositivo y en tu propia copia de seguridad de iCloud, como todo lo demás que introduces, y forma parte del archivo de copia si exportas uno tú mismo. Nunca se incluye cuando compartes una sesión o un plan, nunca forma parte de las estadísticas de uso anónimas y nosotros nunca lo recibimos. Si no quieres indicarlo, todo lo demás de la app funciona igual. El mismo peso se usa si dejas que la app planifique qué tomar antes de la salida.</p>
+
 
   <h2>Rutas (archivos GPX)</h2>
   <p data-added="maps-2026-08-01">Si importas un archivo de ruta (GPX, TCX o FIT) para planificar la ingesta según el terreno (subidas, bajadas), el archivo se procesa íntegramente en tu dispositivo al crear el plan. El archivo en sí nunca se sube. Las rutas que guardas permanecen en tu dispositivo y en tu propia copia de seguridad de iCloud. Consulta <em>Mapas y altimetría</em> más abajo para saber qué ocurre cuando abres el mapa u obtienes la altimetría de una ruta.</p>
@@ -469,7 +481,7 @@
   ayudarnos a corregir errores y entender el uso de las funciones:</p>
   <ul>
     <li><strong>Aptabase</strong> — analítica anónima de uso del producto (p. ej., qué pantallas se
-    abren). Aptabase no usa ningún identificador persistente vinculado a ti o a tu dispositivo.
+    abren). <span data-added="usage-stats-1.26">La app envía con cada evento un número aleatorio, creado al instalarla, para que podamos contar instalaciones. No es el identificador de tu dispositivo ni el publicitario, no dice nada sobre quién eres y desaparece al eliminar la app. Los eventos también muestran la duración y el objetivo de carbohidratos de una sesión. Las versiones hasta la 1.24 enviaban además tus respuestas a las preguntas sobre el estómago, cómo te sentiste en la sesión y cuánto del plan llegaste a tomar. Las versiones más recientes solo envían que se respondió una pregunta, nunca la respuesta.</span>
     Consulta la <a href="https://aptabase.com/legal" target="_blank" rel="noopener">documentación de privacidad de Aptabase</a>.</li>
     <li><strong>Sentry</strong> — informes de fallos y errores con detalles técnicos (p. ej., una
     traza de la pila) para ayudarnos a corregir errores. No configuramos Sentry para recopilar
@@ -543,7 +555,7 @@
   <!-- ===================== FRANÇAIS ===================== -->
   <div data-lang="fr" data-title="Politique de confidentialité — CarbPlanner">
   <h1>Politique de confidentialité</h1>
-  <p class="updated">CarbPlanner · Dernière mise à jour : 21 août 2026</p>
+  <p class="updated">CarbPlanner · Dernière mise à jour : 25 décembre 2026</p>
 
   <div class="card">
     <p>CarbPlanner est un planificateur de nutrition pour les sports d'endurance conçu pour
@@ -579,6 +591,8 @@
   <p>Supprimer l'app supprime la copie présente sur l'appareil. Votre sauvegarde iCloud reste dans
   votre compte Apple jusqu'à ce que vous la supprimiez là-bas (par exemple dans iCloud Drive) ou que
   vous supprimiez les données iCloud de l'app dans les réglages de votre appareil.</p>
+  <p data-added="carbload-1.25">Si vous utilisez la charge en glucides, l'app vous demande votre poids afin de calculer combien de bouteilles de boisson d'effort proposer. Votre poids est enregistré sur votre appareil et dans votre propre sauvegarde iCloud, comme tout ce que vous saisissez, et figure dans le fichier de sauvegarde si vous en exportez un vous-même. Il n'est jamais inclus lorsque vous partagez une séance ou un plan, ne fait jamais partie des statistiques d'utilisation anonymes, et nous ne le recevons jamais. Si vous ne souhaitez pas l'indiquer, tout le reste de l'app fonctionne sans lui. Le même poids est utilisé si vous laissez l'app planifier ce que vous prenez avant le départ.</p>
+
 
   <h2>Itinéraires (fichiers GPX)</h2>
   <p data-added="maps-2026-08-01">Si vous importez un fichier d'itinéraire (GPX, TCX ou FIT) pour planifier votre nutrition en fonction du terrain (montées, descentes), le fichier est analysé entièrement sur votre appareil pour construire votre plan. Le fichier lui-même n'est jamais téléversé. Les itinéraires que vous enregistrez restent sur votre appareil et dans votre propre sauvegarde iCloud. Voir <em>Cartes et altitude</em> ci-dessous pour ce qui se passe lorsque vous ouvrez la carte ou récupérez l'altitude d'un itinéraire.</p>
@@ -646,7 +660,7 @@
   nous aider à corriger des bugs et à comprendre l'utilisation des fonctionnalités :</p>
   <ul>
     <li><strong>Aptabase</strong> — analytique anonyme d'utilisation du produit (par ex. quels écrans
-    sont ouverts). Aptabase n'utilise aucun identifiant persistant lié à vous ou à votre appareil.
+    sont ouverts). <span data-added="usage-stats-1.26">L'app envoie avec chaque événement un nombre aléatoire, créé à l'installation, afin que nous puissions compter les installations. Ce n'est ni l'identifiant de votre appareil ni l'identifiant publicitaire, il ne dit rien sur qui vous êtes et il disparaît lorsque vous supprimez l'app. Les événements indiquent aussi la durée et l'objectif de glucides d'une séance. Les versions jusqu'à la 1.24 envoyaient également vos réponses aux questions sur votre estomac, votre ressenti pendant la séance et la part du plan que vous avez pu prendre. Les versions plus récentes indiquent seulement qu'une question a reçu une réponse, jamais la réponse.</span>
     Voir la <a href="https://aptabase.com/legal" target="_blank" rel="noopener">documentation de confidentialité d'Aptabase</a>.</li>
     <li><strong>Sentry</strong> — rapports de plantage et d'erreur contenant des détails techniques
     (par ex. une trace de pile) pour nous aider à corriger des bugs. Nous ne configurons pas Sentry
@@ -721,7 +735,7 @@
   <!-- ===================== ITALIANO ===================== -->
   <div data-lang="it" data-title="Informativa sulla privacy — CarbPlanner">
   <h1>Informativa sulla privacy</h1>
-  <p class="updated">CarbPlanner · Ultimo aggiornamento: 21 agosto 2026</p>
+  <p class="updated">CarbPlanner · Ultimo aggiornamento: 25 dicembre 2026</p>
 
   <div class="card">
     <p>CarbPlanner è un pianificatore di alimentazione per gli sport di resistenza, progettato per
@@ -756,6 +770,8 @@
   <p>Eliminando l'app si rimuove la copia sul dispositivo. Il tuo backup su iCloud rimane nel tuo
   account Apple finché non lo elimini lì (ad esempio in iCloud Drive) o non rimuovi i dati iCloud
   dell'app nelle impostazioni del dispositivo.</p>
+  <p data-added="carbload-1.25">Se usi il carico di carboidrati, l'app ti chiede il peso corporeo per calcolare quante bottiglie di bevanda sportiva suggerire. Il peso viene salvato sul tuo dispositivo e nel tuo backup iCloud personale, come tutto ciò che inserisci, e fa parte del file di backup se ne esporti uno tu stesso. Non viene mai incluso quando condividi una sessione o un piano, non fa mai parte delle statistiche d'uso anonime e noi non lo riceviamo mai. Se non vuoi indicarlo, tutto il resto dell'app funziona comunque. Lo stesso peso viene usato se lasci che l'app pianifichi cosa assumere prima della partenza.</p>
+
 
   <h2>Percorsi (file GPX)</h2>
   <p data-added="maps-2026-08-01">Se importi un file di percorso (GPX, TCX o FIT) per pianificare l'alimentazione in base al terreno (salite, discese), il file viene elaborato interamente sul tuo dispositivo per costruire il piano. Il file stesso non viene mai caricato. I percorsi che salvi restano sul tuo dispositivo e nel tuo backup iCloud. Vedi <em>Mappe e altimetria</em> più sotto per cosa accade quando apri la mappa o scarichi l'altimetria di un percorso.</p>
@@ -822,8 +838,7 @@
   correggere i bug e a capire l'utilizzo delle funzioni:</p>
   <ul>
     <li><strong>Aptabase</strong> — analisi anonima dell'utilizzo del prodotto (ad es. quali schermate
-    vengono aperte). Aptabase non usa alcun identificatore persistente collegato a te o al tuo
-    dispositivo. Consulta la <a href="https://aptabase.com/legal" target="_blank" rel="noopener">documentazione sulla privacy di Aptabase</a>.</li>
+    vengono aperte). <span data-added="usage-stats-1.26">L'app invia con ogni evento un numero casuale, creato al momento dell'installazione, per permetterci di contare le installazioni. Non è l'identificativo del dispositivo né quello pubblicitario, non dice nulla su chi sei e scompare quando elimini l'app. Gli eventi mostrano anche la durata e l'obiettivo di carboidrati di una sessione. Le versioni fino alla 1.24 inviavano anche le tue risposte alle domande sullo stomaco, su come ti eri sentito nella sessione e su quanto del piano eri riuscito ad assumere. Le versioni più recenti inviano solo che è stata data una risposta, mai la risposta stessa.</span> Consulta la <a href="https://aptabase.com/legal" target="_blank" rel="noopener">documentazione sulla privacy di Aptabase</a>.</li>
     <li><strong>Sentry</strong> — segnalazioni di crash ed errori contenenti dettagli tecnici (ad es.
     uno stack trace) per aiutarci a correggere i bug. Non configuriamo Sentry per raccogliere
     informazioni personali. Consulta l'
@@ -896,7 +911,7 @@
   <!-- ===================== DEUTSCH ===================== -->
   <div data-lang="de" data-title="Datenschutzrichtlinie — CarbPlanner">
   <h1>Datenschutzrichtlinie</h1>
-  <p class="updated">CarbPlanner · Zuletzt aktualisiert: 21. August 2026</p>
+  <p class="updated">CarbPlanner · Zuletzt aktualisiert: 25. Dezember 2026</p>
 
   <div class="card">
     <p>CarbPlanner ist ein Verpflegungsplaner für den Ausdauersport, der fast vollständig auf deinem
@@ -932,6 +947,8 @@
   <p>Beim Löschen der App wird die Kopie auf dem Gerät entfernt. Dein iCloud-Backup bleibt in deinem
   Apple-Konto, bis du es dort löschst (zum Beispiel in iCloud Drive) oder die iCloud-Daten der App in
   den Geräteeinstellungen entfernst.</p>
+  <p data-added="carbload-1.25">Wenn du das Carboloading nutzt, fragt die App nach deinem Körpergewicht, um zu berechnen, wie viele Flaschen Sportgetränk sie vorschlägt. Dein Gewicht wird auf deinem Gerät und in deinem eigenen iCloud-Backup gespeichert, wie alles andere, was du eingibst, und ist in der Backup-Datei enthalten, wenn du selbst eine exportierst. Es ist nie dabei, wenn du eine Einheit oder einen Plan teilst, nie Teil der anonymen Nutzungsstatistik, und wir erhalten es nie. Wenn du es nicht angeben möchtest, funktioniert alles andere in der App trotzdem. Dasselbe Gewicht wird verwendet, wenn du die App planen lässt, was du vor dem Start nimmst.</p>
+
 
   <h2>Routen (GPX-Dateien)</h2>
   <p data-added="maps-2026-08-01">Wenn du eine Routendatei (GPX, TCX oder FIT) importierst, um deine Verpflegung am Gelände auszurichten (Anstiege, Abfahrten), wird die Datei vollständig auf deinem Gerät ausgewertet, um deinen Plan zu erstellen. Die Datei selbst wird nie hochgeladen. Gespeicherte Routen bleiben auf deinem Gerät und in deinem eigenen iCloud-Backup. Siehe <em>Karten und Höhendaten</em> weiter unten dazu, was passiert, wenn du die Karte öffnest oder Höhendaten für eine Route lädst.</p>
@@ -998,8 +1015,7 @@
   helfen, Fehler zu beheben und die Nutzung von Funktionen zu verstehen:</p>
   <ul>
     <li><strong>Aptabase</strong> — anonyme Analyse der Produktnutzung (z. B. welche Bildschirme
-    geöffnet werden). Aptabase verwendet keine dauerhafte Kennung, die mit dir oder deinem Gerät
-    verknüpft ist. Siehe <a href="https://aptabase.com/legal" target="_blank" rel="noopener">Aptabases Datenschutzdokumentation</a>.</li>
+    geöffnet werden). <span data-added="usage-stats-1.26">Die App sendet mit jedem Ereignis eine Zufallszahl, die bei der Installation erzeugt wird, damit wir Installationen zählen können. Sie ist weder deine Geräte- noch deine Werbekennung, sagt nichts darüber aus, wer du bist, und verschwindet, wenn du die App löschst. Die Ereignisse zeigen auch die Dauer und das Kohlenhydratziel einer Einheit. Versionen bis einschließlich 1.24 haben außerdem deine Antworten auf die Fragen zu deinem Magen, zum Gefühl bei der Einheit und dazu gesendet, wie viel vom Plan du geschafft hast. Neuere Versionen senden nur, dass eine Frage beantwortet wurde, nie die Antwort.</span> Siehe <a href="https://aptabase.com/legal" target="_blank" rel="noopener">Aptabases Datenschutzdokumentation</a>.</li>
     <li><strong>Sentry</strong> — Absturz- und Fehlerberichte mit technischen Details (z. B. ein
     Stacktrace), um uns bei der Fehlerbehebung zu helfen. Wir konfigurieren Sentry nicht so, dass es
     personenbezogene Daten erfasst. Siehe
@@ -1072,7 +1088,7 @@
   <!-- ===================== NEDERLANDS ===================== -->
   <div data-lang="nl" data-title="Privacybeleid — CarbPlanner">
   <h1>Privacybeleid</h1>
-  <p class="updated">CarbPlanner · Laatst bijgewerkt op 21 augustus 2026</p>
+  <p class="updated">CarbPlanner · Laatst bijgewerkt op 25 december 2026</p>
 
   <div class="card">
     <p>CarbPlanner is een planner voor sportvoeding bij duursport, gebouwd om vrijwel volledig op je
@@ -1108,6 +1124,8 @@
   <p>Als je de app verwijdert, wordt de kopie op het apparaat gewist. Je iCloud-back-up blijft in je
   Apple-account totdat je hem daar verwijdert (bijvoorbeeld in iCloud Drive) of de iCloud-gegevens
   van de app verwijdert in de instellingen van je apparaat.</p>
+  <p data-added="carbload-1.25">Als je koolhydraten stapelen gebruikt, vraagt de app naar je lichaamsgewicht om te berekenen hoeveel flessen sportdrank ze voorstelt. Je gewicht wordt opgeslagen op je apparaat en in je eigen iCloud-reservekopie, net als alles wat je invoert, en zit in het back-upbestand als je er zelf een exporteert. Het gaat nooit mee als je een sessie of plan deelt, maakt nooit deel uit van de anonieme gebruiksstatistieken, en wij ontvangen het nooit. Wil je het niet invullen, dan werkt al het andere in de app gewoon. Hetzelfde gewicht wordt gebruikt als je de app laat plannen wat je voor de start neemt.</p>
+
 
   <h2>Routes (GPX-bestanden)</h2>
   <p data-added="maps-2026-08-01">Als je een routebestand (GPX, TCX of FIT) importeert om je voeding af te stemmen op het terrein (klimmen, afdalingen), wordt het bestand volledig op je apparaat verwerkt om je plan te bouwen. Het bestand zelf wordt nooit geüpload. Routes die je bewaart blijven op je apparaat en in je eigen iCloud-back-up. Zie <em>Kaarten en hoogtegegevens</em> hieronder voor wat er gebeurt als je de kaart opent of hoogtegegevens voor een route ophaalt.</p>
@@ -1173,7 +1191,7 @@
   bugs op te lossen en het gebruik van functies te begrijpen:</p>
   <ul>
     <li><strong>Aptabase</strong> — anonieme analyse van productgebruik (bijv. welke schermen worden
-    geopend). Aptabase gebruikt geen blijvende identificator die aan jou of je apparaat is gekoppeld.
+    geopend). <span data-added="usage-stats-1.26">De app stuurt met elke gebeurtenis een willekeurig nummer mee, aangemaakt bij de installatie, zodat we installaties kunnen tellen. Het is niet je apparaat-ID of advertentie-ID, het zegt niets over wie je bent en het verdwijnt als je de app verwijdert. De gebeurtenissen tonen ook de duur en het koolhydraatdoel van een sessie. Versies tot en met 1.24 stuurden ook je antwoorden op de vragen over je maag, hoe een sessie voelde en hoeveel van het plan je binnenkreeg. Nieuwere versies sturen alleen dat een vraag is beantwoord, nooit het antwoord.</span>
     Zie <a href="https://aptabase.com/legal" target="_blank" rel="noopener">de privacydocumentatie van Aptabase</a>.</li>
     <li><strong>Sentry</strong> — crash- en foutrapporten met technische details (bijv. een stack
     trace) om ons te helpen bugs op te lossen. Wij configureren Sentry niet om persoonsgegevens te

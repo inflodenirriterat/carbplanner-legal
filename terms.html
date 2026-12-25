@@ -6,38 +6,44 @@
 <title>Terms of Service — CarbPlanner</title>
 <link rel="canonical" href="https://carbplanner.app/terms.html">
 <style>
-  :root{color-scheme:light dark;}
-  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    max-width:680px;margin:0 auto;padding:32px 20px 80px;line-height:1.6;color:#1C1528;background:#F6F4FA;}
-  h1{font-size:26px;margin-bottom:4px;}
-  .updated{color:#6b6478;font-size:14px;margin-bottom:32px;}
-  h2{font-size:19px;margin-top:36px;margin-bottom:8px;}
-  p,li{font-size:15px;}
+  @font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url("./assets/plusjakartasans-latin.woff2") format("woff2");}
+  :root{color-scheme:light dark;--ink:#102225;--mut:#435356;--bg:#fff;--soft:#F1F6F6;--line:#D3DDDC;--link:#133840;}
+  *{box-sizing:border-box;}
+  body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    margin:0 auto;padding:0 22px 72px;max-width:724px;line-height:1.6;color:var(--ink);background:var(--bg);
+    -webkit-font-smoothing:antialiased;overflow-wrap:break-word;}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;background:#12444A;
+    margin:0 calc(50% - 50vw) 40px;padding:14px max(22px,calc(50vw - 340px));}
+  .top a{display:flex;align-items:center;gap:10px;min-height:44px;color:#fff;font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none;}
+  .top img{width:32px;height:32px;border-radius:8px;}
+  h1{font-size:34px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:0 0 6px;}
+  .updated{color:var(--mut);font-size:15px;margin:0 0 32px;}
+  h2{font-size:21px;font-weight:700;letter-spacing:-.015em;line-height:1.3;margin:40px 0 8px;}
+  h3{font-size:17px;font-weight:700;line-height:1.35;margin:26px 0 4px;}
+  p,li{font-size:16px;}
   ul{padding-left:20px;}
-  a{color:#4A3B7A;}
-  .card{background:#fff;border-radius:14px;padding:20px 22px;margin-top:24px;}
-  footer{margin-top:48px;font-size:13px;color:#8A7E72;text-align:center;}
-  .langbar{display:flex;justify-content:flex-end;margin-bottom:8px;}
-  .langbar select{font:inherit;font-size:14px;color:inherit;background:#fff;border:1px solid #d9d3e6;
-    border-radius:8px;padding:5px 8px;}
+  a{color:var(--link);text-underline-offset:3px;}
+  .card{background:var(--soft);border-radius:18px;padding:8px 22px;margin-top:24px;}
+  .contact{font-size:18px;font-weight:600;}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mut);}
+  .langbar{margin:0;}
+  .langbar select{font:inherit;font-size:16px;color:#fff;background:#2A575C;border:0;border-radius:12px;min-height:44px;padding:0 12px;}
+  .langbar option{color:#102225;background:#fff;}
+  :focus-visible{outline:3px solid #F07A56;outline-offset:3px;}
   [data-lang]{display:none;}
   [data-lang].active{display:block;}
-  @media (prefers-color-scheme: dark){
-    body{background:#151020;color:#EDE8F5;}
-    .card{background:#211A33;}
-    .updated,footer{color:#9d94b5;}
-    a{color:#B7A6F0;}
-    .langbar select{background:#211A33;border-color:#3a3150;}
+  @media (prefers-color-scheme:dark){
+    :root{--ink:#EAF2F2;--mut:#A9BDBF;--bg:#081416;--soft:#132A2E;--line:#24393D;--link:#A5DBE0;}
   }
 </style>
 </head>
 <body>
-  <div class="langbar"><select id="langsel" aria-label="Language / Språk"></select></div>
+  <!--site-top--><div class="top"><a href="./"><img src="./assets/icon.png" alt="" width="32" height="32">CarbPlanner</a><div class="langbar"><select id="langsel" aria-label="Language / Språk"></select></div></div><!--/site-top-->
 
   <!-- ===================== ENGLISH ===================== -->
   <div data-lang="en" data-title="Terms of Service — CarbPlanner">
   <h1>Terms of Service</h1>
-  <p class="updated">CarbPlanner · Last updated August 12, 2026</p>
+  <p class="updated">CarbPlanner · Last updated December 25, 2026</p>
 
   <p>These Terms govern your use of the CarbPlanner iOS app ("the App"). By downloading or using the
   App, you agree to these Terms. If you don't agree, please don't use the App.</p>
@@ -57,7 +63,8 @@
     fueling strategy — especially if you have diabetes, a heart condition, a history of disordered
     eating, or any other health condition — and stop use of any product that causes discomfort.</p>
     <p data-added="fuel-2026-07-30">The App may suggest a recommended carbohydrate range based on your own answers about fueling habit, gut tolerance, and training level, and on your previous sessions. That suggestion is general guidance built on published endurance-sport research — it is not an individual prescription, and you always decide which value to use. The same applies to the caffeine figures in the App: they follow general reference values for healthy adults (EFSA) and do not apply to everyone, for example if you are pregnant, breastfeeding, under 18, sensitive to caffeine, or taking medication.</p>
-    <p data-added="prefuel-2026-08-12">The App also covers fueling before the start: what to take and how long beforehand. Any amount it states per kilogram of body weight — carbohydrate, caffeine or fluid — is a population range from published consensus, not an individual prescription; the App does not know your body weight and does not calculate a dose for you. Its timing guidance is the same kind of general pattern: a starting point drawn from common practice, which you are free to change, and no time it offers is a recommendation about your health.</p>
+    <p data-added="prefuel-2026-08-12">The App also covers fueling before the start: what to take and how long beforehand. Any amount it states per kilogram of body weight — carbohydrate, caffeine or fluid — is a population range from published consensus, not an individual prescription; the App never suggests an amount of caffeine. Its timing guidance is the same kind of general pattern: a starting point drawn from common practice, which you are free to change, and no time it offers is a recommendation about your health.</p>
+    <p data-added="carbload-1.25">The App can also help you with carbohydrate loading in the days before a race. It then suggests a number of bottles of sports drink based on the body weight you enter, whether you have loaded before and the drink you choose. The number is the App's own general estimate, built on published endurance-sport research — it is not an individual prescription, and the App does not know what you eat. Loading is not intended for anyone under 18. Talk to a healthcare professional first if you have diabetes, kidney disease, an eating disorder or another health condition, or if you are pregnant. The App can also work out a pre-start schedule, with a meal and an amount of fluid, from your body weight and start time. These too are general guide values, not an individual prescription.</p>
   </div>
 
   <h2>3. Subscriptions</h2>
@@ -120,7 +127,7 @@
   <!-- ===================== SVENSKA ===================== -->
   <div data-lang="sv" data-title="Användarvillkor — CarbPlanner">
   <h1>Användarvillkor</h1>
-  <p class="updated">CarbPlanner · Senast uppdaterad 12 augusti 2026</p>
+  <p class="updated">CarbPlanner · Senast uppdaterad 25 december 2026</p>
 
   <p>Dessa villkor reglerar din användning av iOS-appen CarbPlanner ("appen"). Genom att ladda ner
   eller använda appen godkänner du dessa villkor. Om du inte godkänner dem, använd inte appen.</p>
@@ -142,7 +149,8 @@
     din intagsstrategi — särskilt om du har diabetes, en hjärtsjukdom, en historik av ätstörning
     eller något annat hälsotillstånd — och sluta använda produkter som orsakar obehag.</p>
     <p data-added="fuel-2026-07-30">Appen kan föreslå ett rekommenderat kolhydratspann utifrån dina egna svar om vana, magtålighet och nivå, och utifrån dina tidigare pass. Förslaget är en generell riktlinje byggd på publicerad forskning om uthållighetsidrott — det är inte en individuell ordination, och du bestämmer alltid själv vilket värde du använder. Detsamma gäller appens koffeinvärden: de utgår från allmänna riktvärden för friska vuxna (EFSA) och gäller inte alla, till exempel om du är gravid, ammar, är under 18 år, är känslig för koffein eller tar läkemedel.</p>
-    <p data-added="prefuel-2026-08-12">Appen omfattar även intag före start: vad som tas och hur långt före. Varje mängd den anger per kilo kroppsvikt — kolhydrater, koffein eller vätska — är ett spann för befolkningen ur publicerad konsensus, inte en individuell ordination; appen känner inte till din kroppsvikt och räknar inte ut någon dos åt dig. Tidpunkterna är samma sorts generella mönster: ett utgångsläge hämtat ur vanlig praxis, som du fritt ändrar, och ingen tid appen föreslår är en rekommendation om din hälsa.</p>
+    <p data-added="prefuel-2026-08-12">Appen omfattar även intag före start: vad som tas och hur långt före. Varje mängd den anger per kilo kroppsvikt — kolhydrater, koffein eller vätska — är ett spann för befolkningen ur publicerad konsensus, inte en individuell ordination; appen föreslår aldrig någon mängd koffein. Tidpunkterna är samma sorts generella mönster: ett utgångsläge hämtat ur vanlig praxis, som du fritt ändrar, och ingen tid appen föreslår är en rekommendation om din hälsa.</p>
+    <p data-added="carbload-1.25">Appen kan även hjälpa dig med kolhydratladdning dagarna före ett lopp. Den föreslår då ett antal flaskor sportdryck utifrån kroppsvikten du anger, om du har laddat förut och vilken dryck du väljer. Antalet är appens egen generella uppskattning, byggd på publicerad forskning om uthållighetsidrott — det är inte en individuell ordination, och appen vet inte vad du äter. Laddningen är inte avsedd för den som är under 18 år. Prata med vården först om du har diabetes, njursjukdom, en ätstörning eller något annat hälsotillstånd, eller om du är gravid. Appen kan också räkna ut ett schema före start, med en måltid och en mängd vätska, utifrån din kroppsvikt och starttid. Även det är generella riktvärden och ingen individuell ordination.</p>
   </div>
 
   <h2>3. Prenumerationer</h2>
@@ -206,7 +214,7 @@
   <!-- ===================== ESPAÑOL ===================== -->
   <div data-lang="es" data-title="Términos del servicio — CarbPlanner">
   <h1>Términos del servicio</h1>
-  <p class="updated">CarbPlanner · Última actualización: 12 de agosto de 2026</p>
+  <p class="updated">CarbPlanner · Última actualización: 25 de diciembre de 2026</p>
 
   <p>Estos Términos regulan tu uso de la app CarbPlanner para iOS ("la App"). Al descargar o usar la
   App, aceptas estos Términos. Si no estás de acuerdo, por favor no uses la App.</p>
@@ -228,7 +236,8 @@
     cardíaca, antecedentes de trastornos de la conducta alimentaria o cualquier otra condición de
     salud— y deja de usar cualquier producto que te cause molestias.</p>
     <p data-added="fuel-2026-07-30">La app puede sugerir un rango de carbohidratos recomendado a partir de tus propias respuestas sobre hábito de ingesta, tolerancia digestiva y nivel de entrenamiento, y a partir de tus sesiones anteriores. Esa sugerencia es una orientación general basada en investigación publicada sobre deportes de resistencia: no es una prescripción individual, y siempre eres tú quien decide qué valor usar. Lo mismo vale para las cifras de cafeína de la app: siguen valores de referencia generales para adultos sanos (EFSA) y no se aplican a todo el mundo, por ejemplo si estás embarazada, en período de lactancia, eres menor de 18 años, tienes sensibilidad a la cafeína o tomas medicamentos.</p>
-    <p data-added="prefuel-2026-08-12">La app también cubre la ingesta antes de la salida: qué tomar y con cuánta antelación. Cualquier cantidad que indique por kilogramo de peso corporal —carbohidratos, cafeína o líquido— es un rango poblacional procedente del consenso publicado, no una prescripción individual; la app no conoce tu peso corporal y no calcula ninguna dosis por ti. Sus indicaciones de tiempo son el mismo tipo de patrón general: un punto de partida tomado de la práctica habitual, que puedes cambiar libremente, y ninguna hora que proponga es una recomendación sobre tu salud.</p>
+    <p data-added="prefuel-2026-08-12">La app también cubre la ingesta antes de la salida: qué tomar y con cuánta antelación. Cualquier cantidad que indique por kilogramo de peso corporal —carbohidratos, cafeína o líquido— es un rango poblacional procedente del consenso publicado, no una prescripción individual; la app nunca sugiere una cantidad de cafeína. Sus indicaciones de tiempo son el mismo tipo de patrón general: un punto de partida tomado de la práctica habitual, que puedes cambiar libremente, y ninguna hora que proponga es una recomendación sobre tu salud.</p>
+    <p data-added="carbload-1.25">La app también puede ayudarte con la carga de carbohidratos en los días previos a una carrera. En ese caso sugiere un número de botellas de bebida deportiva según el peso corporal que indiques, si ya has hecho una carga antes y la bebida que elijas. El número es una estimación general propia de la app, basada en investigación publicada sobre deportes de resistencia; no es una prescripción individual, y la app no sabe lo que comes. La carga no está pensada para menores de 18 años. Habla antes con un profesional sanitario si tienes diabetes, una enfermedad renal, un trastorno alimentario u otra condición de salud, o si estás embarazada. La app también puede calcular un horario previo a la salida, con una comida y una cantidad de líquido, a partir de tu peso y la hora de salida. También son valores orientativos generales, no una prescripción individual.</p>
   </div>
 
   <h2>3. Suscripciones</h2>
@@ -292,7 +301,7 @@
   <!-- ===================== FRANÇAIS ===================== -->
   <div data-lang="fr" data-title="Conditions d'utilisation — CarbPlanner">
   <h1>Conditions d'utilisation</h1>
-  <p class="updated">CarbPlanner · Dernière mise à jour : 12 août 2026</p>
+  <p class="updated">CarbPlanner · Dernière mise à jour : 25 décembre 2026</p>
 
   <p>Ces Conditions régissent votre utilisation de l'app iOS CarbPlanner (« l'App »). En téléchargeant
   ou en utilisant l'App, vous acceptez ces Conditions. Si vous n'êtes pas d'accord, veuillez ne pas
@@ -316,7 +325,8 @@
     cardiaque, des antécédents de troubles alimentaires ou tout autre problème de santé — et cessez
     d'utiliser tout produit qui provoque une gêne.</p>
     <p data-added="fuel-2026-07-30">L'app peut suggérer une plage de glucides recommandée à partir de vos propres réponses sur votre habitude de nutrition, votre tolérance digestive et votre niveau d'entraînement, ainsi qu'à partir de vos séances précédentes. Cette suggestion est une orientation générale fondée sur la recherche publiée en sport d'endurance : ce n'est pas une prescription individuelle, et c'est toujours vous qui décidez de la valeur à utiliser. Il en va de même pour les valeurs de caféine de l'app : elles suivent des valeurs de référence générales pour les adultes en bonne santé (EFSA) et ne s'appliquent pas à tout le monde, par exemple si vous êtes enceinte, allaitez, avez moins de 18 ans, êtes sensible à la caféine ou prenez des médicaments.</p>
-    <p data-added="prefuel-2026-08-12">L'app couvre aussi la nutrition avant le départ : quoi prendre et combien de temps avant. Toute quantité qu'elle indique par kilogramme de poids corporel — glucides, caféine ou liquide — est une plage de population issue du consensus publié, pas une prescription individuelle ; l'app ne connaît pas votre poids et ne calcule aucune dose pour vous. Ses indications d'horaire relèvent du même type de schéma général : un point de départ tiré de la pratique courante, que vous modifiez librement, et aucun horaire proposé n'est une recommandation concernant votre santé.</p>
+    <p data-added="prefuel-2026-08-12">L'app couvre aussi la nutrition avant le départ : quoi prendre et combien de temps avant. Toute quantité qu'elle indique par kilogramme de poids corporel — glucides, caféine ou liquide — est une plage de population issue du consensus publié, pas une prescription individuelle ; l'app ne propose jamais de quantité de caféine. Ses indications d'horaire relèvent du même type de schéma général : un point de départ tiré de la pratique courante, que vous modifiez librement, et aucun horaire proposé n'est une recommandation concernant votre santé.</p>
+    <p data-added="carbload-1.25">L'app peut aussi vous aider à faire une charge en glucides dans les jours précédant une course. Elle propose alors un nombre de bouteilles de boisson d'effort selon le poids que vous indiquez, le fait d'avoir déjà fait une charge et la boisson choisie. Ce nombre est une estimation générale propre à l'app, fondée sur la recherche publiée en sport d'endurance — ce n'est pas une prescription individuelle, et l'app ne sait pas ce que vous mangez. La charge n'est pas destinée aux moins de 18 ans. Consultez d'abord un professionnel de santé en cas de diabète, de maladie rénale, de trouble alimentaire ou d'autre problème de santé, ou si vous êtes enceinte. L'app peut aussi calculer un programme d'avant-départ, avec un repas et une quantité de liquide, à partir de votre poids et de l'heure de départ. Ce sont là aussi des repères généraux, pas une prescription individuelle.</p>
   </div>
 
   <h2>3. Abonnements</h2>
@@ -382,7 +392,7 @@
   <!-- ===================== ITALIANO ===================== -->
   <div data-lang="it" data-title="Termini di servizio — CarbPlanner">
   <h1>Termini di servizio</h1>
-  <p class="updated">CarbPlanner · Ultimo aggiornamento: 12 agosto 2026</p>
+  <p class="updated">CarbPlanner · Ultimo aggiornamento: 25 dicembre 2026</p>
 
   <p>Questi Termini regolano l'uso dell'app CarbPlanner per iOS ("l'App"). Scaricando o usando l'App,
   accetti questi Termini. Se non sei d'accordo, ti preghiamo di non usare l'App.</p>
@@ -404,7 +414,8 @@
     disturbi alimentari o qualsiasi altra condizione di salute — e smetti di usare qualsiasi prodotto
     che causa disturbo.</p>
     <p data-added="fuel-2026-07-30">L'app può suggerire un intervallo di carboidrati consigliato in base alle tue risposte su abitudine di alimentazione, tolleranza intestinale e livello di allenamento, e in base alle tue sessioni precedenti. Il suggerimento è un'indicazione generale basata sulla ricerca pubblicata sugli sport di resistenza: non è una prescrizione individuale, e sei sempre tu a decidere quale valore usare. Lo stesso vale per i valori di caffeina dell'app: seguono valori di riferimento generali per adulti sani (EFSA) e non valgono per tutti, per esempio se sei in gravidanza, allatti, hai meno di 18 anni, sei sensibile alla caffeina o assumi farmaci.</p>
-    <p data-added="prefuel-2026-08-12">L'app copre anche l'alimentazione prima della partenza: cosa prendere e con quanto anticipo. Qualsiasi quantità indicata per chilogrammo di peso corporeo — carboidrati, caffeina o liquidi — è un intervallo di popolazione tratto dal consenso pubblicato, non una prescrizione individuale; l'app non conosce il tuo peso corporeo e non calcola alcuna dose per te. Le indicazioni sui tempi sono lo stesso tipo di schema generale: un punto di partenza tratto dalla pratica comune, che puoi cambiare liberamente, e nessun orario proposto è una raccomandazione sulla tua salute.</p>
+    <p data-added="prefuel-2026-08-12">L'app copre anche l'alimentazione prima della partenza: cosa prendere e con quanto anticipo. Qualsiasi quantità indicata per chilogrammo di peso corporeo — carboidrati, caffeina o liquidi — è un intervallo di popolazione tratto dal consenso pubblicato, non una prescrizione individuale; l'app non suggerisce mai una quantità di caffeina. Le indicazioni sui tempi sono lo stesso tipo di schema generale: un punto di partenza tratto dalla pratica comune, che puoi cambiare liberamente, e nessun orario proposto è una raccomandazione sulla tua salute.</p>
+    <p data-added="carbload-1.25">L'app può anche aiutarti con il carico di carboidrati nei giorni prima di una gara. In quel caso suggerisce un numero di bottiglie di bevanda sportiva in base al peso corporeo che inserisci, al fatto che tu abbia già fatto un carico e alla bevanda scelta. Il numero è una stima generale dell'app, basata sulla ricerca pubblicata sugli sport di resistenza: non è una prescrizione individuale, e l'app non sa cosa mangi. Il carico non è pensato per chi ha meno di 18 anni. Parla prima con un medico se hai il diabete, una malattia renale, un disturbo alimentare o un'altra patologia, o se sei incinta. L'app può anche calcolare un programma pre-partenza, con un pasto e una quantità di liquidi, in base al peso e all'orario di partenza. Anche questi sono valori indicativi generali, non una prescrizione individuale.</p>
   </div>
 
   <h2>3. Abbonamenti</h2>
@@ -469,7 +480,7 @@
   <!-- ===================== DEUTSCH ===================== -->
   <div data-lang="de" data-title="Nutzungsbedingungen — CarbPlanner">
   <h1>Nutzungsbedingungen</h1>
-  <p class="updated">CarbPlanner · Zuletzt aktualisiert: 12. August 2026</p>
+  <p class="updated">CarbPlanner · Zuletzt aktualisiert: 25. Dezember 2026</p>
 
   <p>Diese Bedingungen regeln deine Nutzung der iOS-App CarbPlanner („die App"). Durch das
   Herunterladen oder Nutzen der App stimmst du diesen Bedingungen zu. Wenn du nicht einverstanden
@@ -493,7 +504,8 @@
     Diabetes, einer Herzerkrankung, einer Vorgeschichte von Essstörungen oder einem anderen
     Gesundheitszustand — und beende die Verwendung jedes Produkts, das Beschwerden verursacht.</p>
     <p data-added="fuel-2026-07-30">Die App kann einen empfohlenen Kohlenhydratbereich vorschlagen — auf Basis deiner eigenen Angaben zu Verpflegungsgewohnheit, Magenverträglichkeit und Trainingsniveau sowie deiner früheren Einheiten. Dieser Vorschlag ist eine allgemeine Orientierung auf Grundlage veröffentlichter Ausdauersportforschung: Er ist keine individuelle Verordnung, und du entscheidest immer selbst, welchen Wert du verwendest. Dasselbe gilt für die Koffeinwerte der App: Sie folgen allgemeinen Referenzwerten für gesunde Erwachsene (EFSA) und gelten nicht für alle, etwa wenn du schwanger bist, stillst, unter 18 bist, empfindlich auf Koffein reagierst oder Medikamente einnimmst.</p>
-    <p data-added="prefuel-2026-08-12">Die App behandelt auch die Verpflegung vor dem Start: was eingenommen wird und wie lange vorher. Jede Menge, die sie pro Kilogramm Körpergewicht angibt — Kohlenhydrate, Koffein oder Flüssigkeit — ist ein Bereich für die Allgemeinheit aus veröffentlichtem Konsens, keine individuelle Verordnung; die App kennt dein Körpergewicht nicht und berechnet keine Dosis für dich. Ihre Zeitangaben sind dasselbe allgemeine Muster: ein Ausgangspunkt aus der gängigen Praxis, den du frei änderst, und keine vorgeschlagene Zeit ist eine Empfehlung zu deiner Gesundheit.</p>
+    <p data-added="prefuel-2026-08-12">Die App behandelt auch die Verpflegung vor dem Start: was eingenommen wird und wie lange vorher. Jede Menge, die sie pro Kilogramm Körpergewicht angibt — Kohlenhydrate, Koffein oder Flüssigkeit — ist ein Bereich für die Allgemeinheit aus veröffentlichtem Konsens, keine individuelle Verordnung; die App schlägt nie eine Koffeinmenge vor. Ihre Zeitangaben sind dasselbe allgemeine Muster: ein Ausgangspunkt aus der gängigen Praxis, den du frei änderst, und keine vorgeschlagene Zeit ist eine Empfehlung zu deiner Gesundheit.</p>
+    <p data-added="carbload-1.25">Die App kann dir auch beim Carboloading in den Tagen vor einem Rennen helfen. Sie schlägt dann eine Anzahl Flaschen Sportgetränk vor, ausgehend von dem Körpergewicht, das du angibst, davon, ob du schon einmal geladen hast, und vom gewählten Getränk. Die Zahl ist eine eigene allgemeine Schätzung der App auf Grundlage veröffentlichter Ausdauersportforschung — keine individuelle Verordnung, und die App weiß nicht, was du isst. Carboloading ist nicht für Personen unter 18 Jahren gedacht. Sprich zuerst mit medizinischem Fachpersonal, wenn du Diabetes, eine Nierenerkrankung, eine Essstörung oder eine andere Erkrankung hast oder schwanger bist. Die App kann außerdem aus deinem Körpergewicht und der Startzeit einen Zeitplan vor dem Start berechnen, mit einer Mahlzeit und einer Trinkmenge. Auch das sind allgemeine Richtwerte, keine individuelle Verordnung.</p>
   </div>
 
   <h2>3. Abonnements</h2>
@@ -560,7 +572,7 @@
   <!-- ===================== NEDERLANDS ===================== -->
   <div data-lang="nl" data-title="Gebruiksvoorwaarden — CarbPlanner">
   <h1>Gebruiksvoorwaarden</h1>
-  <p class="updated">CarbPlanner · Laatst bijgewerkt op 12 augustus 2026</p>
+  <p class="updated">CarbPlanner · Laatst bijgewerkt op 25 december 2026</p>
 
   <p>Deze voorwaarden zijn van toepassing op je gebruik van de CarbPlanner iOS-app ("de app"). Door
   de app te downloaden of te gebruiken ga je akkoord met deze voorwaarden. Ga je niet akkoord,
@@ -583,7 +595,8 @@
     voedingsstrategie verandert — zeker als je diabetes, een hartaandoening, een verleden met een
     eetstoornis of een andere aandoening hebt — en stop met elk product dat klachten veroorzaakt.</p>
     <p data-added="fuel-2026-07-30">De app kan een aanbevolen koolhydraatbereik voorstellen op basis van je eigen antwoorden over voedingsgewoonte, maagtolerantie en trainingsniveau, en op basis van je eerdere sessies. Dat voorstel is een algemene richtlijn op basis van gepubliceerd duursportonderzoek: het is geen individueel voorschrift, en jij bepaalt altijd zelf welke waarde je gebruikt. Hetzelfde geldt voor de cafeïnewaarden in de app: die volgen algemene referentiewaarden voor gezonde volwassenen (EFSA) en gelden niet voor iedereen, bijvoorbeeld als je zwanger bent, borstvoeding geeft, jonger dan 18 bent, gevoelig bent voor cafeïne of medicijnen gebruikt.</p>
-    <p data-added="prefuel-2026-08-12">De app behandelt ook de voeding vóór de start: wat je neemt en hoe lang van tevoren. Elke hoeveelheid die de app per kilogram lichaamsgewicht noemt — koolhydraten, cafeïne of vocht — is een bereik voor de algemene bevolking uit gepubliceerde consensus, geen individueel voorschrift; de app kent je lichaamsgewicht niet en berekent geen dosis voor je. De tijdsaanwijzingen zijn hetzelfde soort algemene patroon: een startpunt uit de gangbare praktijk, dat je vrij aanpast, en geen voorgestelde tijd is een aanbeveling over je gezondheid.</p>
+    <p data-added="prefuel-2026-08-12">De app behandelt ook de voeding vóór de start: wat je neemt en hoe lang van tevoren. Elke hoeveelheid die de app per kilogram lichaamsgewicht noemt — koolhydraten, cafeïne of vocht — is een bereik voor de algemene bevolking uit gepubliceerde consensus, geen individueel voorschrift; de app stelt nooit een hoeveelheid cafeïne voor. De tijdsaanwijzingen zijn hetzelfde soort algemene patroon: een startpunt uit de gangbare praktijk, dat je vrij aanpast, en geen voorgestelde tijd is een aanbeveling over je gezondheid.</p>
+    <p data-added="carbload-1.25">De app kan je ook helpen met koolhydraten stapelen in de dagen voor een wedstrijd. De app stelt dan een aantal flessen sportdrank voor op basis van het lichaamsgewicht dat je invult, of je eerder hebt gestapeld en de drank die je kiest. Het aantal is een eigen algemene schatting van de app, gebaseerd op gepubliceerd duursportonderzoek — het is geen individueel voorschrift, en de app weet niet wat je eet. Stapelen is niet bedoeld voor wie jonger is dan 18. Overleg eerst met een arts als je diabetes, een nierziekte, een eetstoornis of een andere aandoening hebt, of als je zwanger bent. De app kan ook een schema voor de start berekenen, met een maaltijd en een hoeveelheid vocht, op basis van je lichaamsgewicht en starttijd. Ook dat zijn algemene richtwaarden, geen individueel voorschrift.</p>
   </div>
 
   <h2>3. Abonnementen</h2>
