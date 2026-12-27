@@ -10,6 +10,21 @@
       ],
       "destination": "https://carbplanner.app/$1",
       "permanent": true
+    },
+    {
+      "source": "/get",
+      "destination": "https://apps.apple.com/app/apple-store/id6788753507?pt=129132182&ct=instagram&mt=8",
+      "permanent": false
+    },
+    {
+      "source": "/tt",
+      "destination": "https://apps.apple.com/app/apple-store/id6788753507?pt=129132182&ct=tiktok&mt=8",
+      "permanent": false
+    },
+    {
+      "source": "/yt",
+      "destination": "https://apps.apple.com/app/apple-store/id6788753507?pt=129132182&ct=youtube&mt=8",
+      "permanent": false
     }
   ]
 }
